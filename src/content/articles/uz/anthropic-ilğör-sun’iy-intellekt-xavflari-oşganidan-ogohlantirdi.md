@@ -2,7 +2,7 @@
 translationKey: anthropic-warns-growing-catastrophic-ai-risks
 title: Anthropic ilğör sun’iy intellekt xavflari oşganidan ogohlantirdi
 date: 2026-12-11T18:27:00Z
-updated: 2026-12-11T18:31:00Z
+updated: 2026-12-11T18:35:00Z
 author: asadbek-botirov
 category: news
 cover: /uploads/43718.jpg
