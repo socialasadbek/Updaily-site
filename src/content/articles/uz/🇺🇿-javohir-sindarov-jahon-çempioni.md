@@ -2,7 +2,7 @@
 translationKey: 🇺🇿 javohir-sindarov-world-chess-champion-2026
 title: 🇺🇿 Javohir Sindarov - jahon çempioni!
 date: 2026-12-11T10:45:00Z
-updated: ''
+updated: 2026-12-11T11:08:00Z
 author: asadbek-botirov
 category: news
 cover: /uploads/43685.png
