@@ -6,7 +6,35 @@ backend:
   name: github
   repo: socialasadbek/Updaily-site
   branch: main
-
+  - name: deals_opps
+    label: Bitimlar va imkoniyatlar
+    files:
+      - name: deals
+        label: Bitimlar
+        file: src/data/deals.json
+        format: json
+        fields:
+          - label: Bitimlar
+            name: items
+            widget: list
+            fields:
+              - { label: Summa, name: amount, widget: string, hint: "Masalan: $100 mln" }
+              - { label: Sarlavha, name: title, widget: string }
+              - { label: Sana, name: date, widget: string, hint: "Masalan: 12-dekabr" }
+              - { label: Havola, name: url, widget: string, required: false }
+      - name: opps
+        label: Imkoniyatlar
+        file: src/data/opportunities.json
+        format: json
+        fields:
+          - label: Imkoniyatlar
+            name: items
+            widget: list
+            fields:
+              - { label: Turi, name: type, widget: select, options: [Grant, Stipendiya, Akseleratsiya, Tanlov] }
+              - { label: Sarlavha, name: title, widget: string }
+              - { label: Muddat, name: deadline, widget: string, required: false }
+              - { label: Havola, name: url, widget: string, required: false }
 media_folder: public/uploads
 public_folder: /uploads
 site_url: https://updaily.uz
