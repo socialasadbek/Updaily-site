@@ -53,6 +53,19 @@ const year = new Date().getFullYear();
   <script type="application/ld+json" set:html={JSON.stringify(ld)} />
 </head>
 <body>
+<div class="strip"><a class="strip-in" href={L('/rates')}><span id="tdt">Toşkent</span><span id="tr"></span></a></div>
+<script is:inline>
+(function(){
+  var M=['yanvar','fevral','mart','aprel','may','iyun','iyul','avgust','sentyabr','oktyabr','noyabr','dekabr'];
+  function p(n){return (n<10?'0':'')+n}
+  function tk(){var d=new Date(Date.now()+18e6);document.getElementById('tdt').textContent='Toşkent · '+d.getUTCDate()+'-'+M[d.getUTCMonth()]+' · '+p(d.getUTCHours())+':'+p(d.getUTCMinutes())}
+  tk();setInterval(tk,30000);
+  fetch('/api/rates').then(function(r){return r.json()}).then(function(d){
+    var u=d.rates.find(function(x){return x.ccy==='USD'});if(!u)return;
+    document.getElementById('tr').innerHTML='USD <b>'+u.rate.toLocaleString('ru-RU',{maximumFractionDigits:2})+'</b> <span class="'+(u.diff>=0?'up':'dn')+'">'+(u.diff>=0?'▲':'▼')+Math.abs(u.diff)+'</span>';
+  }).catch(function(){});
+})();
+</script>
   <div class="top-banner">
     {banner.type === 'video'
       ? <video src={banner.src} autoplay muted loop playsinline></video>
