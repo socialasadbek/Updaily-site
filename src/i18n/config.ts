@@ -1,6 +1,6 @@
-export const locales = ['uz', 'cyrl', 'ru', 'en'] as const;
-export type Locale = (typeof locales)[number];
-export const defaultLocale: Locale = 'uz';
+export const knownLocales = ['uz', 'cyrl', 'ru', 'en'] as const;
+export type Locale = (typeof knownLocales)[number];
+export const locales: readonly Locale[] = ['uz'];
 
 export const hreflang: Record<Locale, string> = { uz: 'uz-Latn', cyrl: 'uz-Cyrl', ru: 'ru', en: 'en' };
 export const langName: Record<Locale, string> = { uz: "O'zbek", cyrl: 'Ўзбек', ru: 'Русский', en: 'English' };
