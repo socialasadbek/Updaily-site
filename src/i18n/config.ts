@@ -1,6 +1,8 @@
 export const knownLocales = ['uz', 'cyrl', 'ru', 'en'] as const;
 export type Locale = (typeof knownLocales)[number];
+// Hozircha faqat o'zbek (lotin). Boshqa tilni qaytarish uchun shu ro'yxatga qo'shing.
 export const locales: readonly Locale[] = ['uz'];
+export const defaultLocale: Locale = 'uz';
 
 export const hreflang: Record<Locale, string> = { uz: 'uz-Latn', cyrl: 'uz-Cyrl', ru: 'ru', en: 'en' };
 export const langName: Record<Locale, string> = { uz: "O'zbek", cyrl: 'Ўзбек', ru: 'Русский', en: 'English' };
@@ -16,7 +18,7 @@ export const months: Record<Locale, string[]> = {
 };
 
 export const ui: Record<Locale, Record<string, string>> = {
-    uz: {
+  uz: {
     news: 'Yangiliklar', articles: 'Maqolalar', startups: 'Startaplar', business: 'Biznes', investments: 'Investitsiyalar',
     technology: 'Texnologiya', research: 'Tadqiqotlar', interviews: 'Intervyular',
     latest: 'Sönggi yangiliklar', search: 'Qidiriş', summary: 'Qisqacha', sources: 'Manbalar',
