@@ -1,0 +1,90 @@
+---
+import { t, localePath, months, type Locale } from '../i18n/config';
+import { articleUrl, fmtDate } from '../lib/content';
+import deals from '../data/deals.json';
+import opps from '../data/opportunities.json';
+
+const { locale, mine, up } = Astro.props as { locale: Locale; mine: any[]; up: any[] };
+const L = (p = '/') => localePath(locale, p);
+const startups = mine.filter((a) => a.data.category === 'startups').slice(0, 3);
+const research = mine.filter((a) => a.data.category === 'research').slice(0, 3);
+const evDate = (e: any) => `${e.data.date.getUTCDate()} ${months[locale][e.data.date.getUTCMonth()]}`;
+---
+<h2 class="uh2" id="kurs">Valyuta kursi <a href={L('/rates')}>Barçasi →</a></h2>
+<div class="ucards" id="rates2"></div>
+
+{deals.items.length > 0 && (
+  <>
+    <h2 class="uh2">Bitimlar</h2>
+    <div class="ulist">
+      {deals.items.map((d: any) => (
+        <a class="udeal" href={d.url || '#'}><strong>{d.amount}</strong><span><b>{d.title}</b><small>{d.date}</small></span></a>
+      ))}
+    </div>
+  </>
+)}
+
+<section class="udaily">
+  <div><b>Updaily Daily</b><p>Har tong — eng muhim xabarlar, tört daqiqada.</p></div>
+  <a href="https://t.me/UpDaily_uz" target="_blank" rel="noopener">Obuna böliş</a>
+</section>
+
+{up.length > 0 && (
+  <>
+    <h2 class="uh2">{t(locale, 'events')} <a href={L('/events')}>{t(locale, 'calendar')} →</a></h2>
+    <div class="uev">
+      {up.slice(0, 6).map((e: any) => (
+        <a href={L(`/events/${e.id}`)}>
+          {e.data.image ? <img src={e.data.image} alt={e.data.title} loading="lazy" /> : <i></i>}
+          <div><span>{evDate(e)}</span><b>{e.data.title}</b></div>
+        </a>
+      ))}
+    </div>
+  </>
+)}
+
+{startups.length > 0 && (
+  <>
+    <h2 class="uh2">{t(locale, 'startups')} <a href={L('/c/startups')}>Barçasi →</a></h2>
+    {startups.map((a: any) => (
+      <a class="urow" href={articleUrl(a)}>
+        {a.data.cover && <img src={a.data.cover} alt={a.data.coverAlt ?? a.data.title} loading="lazy" />}
+        <div><b>{a.data.title}</b><div class="umu">{fmtDate(a.data.date)}</div></div>
+      </a>
+    ))}
+  </>
+)}
+
+{research.length > 0 && (
+  <>
+    <h2 class="uh2">Tahlillar <a href={L('/c/research')}>Barçasi →</a></h2>
+    {research.map((a: any) => (
+      <a class="urow" href={articleUrl(a)}>
+        {a.data.cover && <img src={a.data.cover} alt={a.data.coverAlt ?? a.data.title} loading="lazy" />}
+        <div><b>{a.data.title}</b><div class="umu">{fmtDate(a.data.date)}</div></div>
+      </a>
+    ))}
+  </>
+)}
+
+{opps.items.length > 0 && (
+  <>
+    <h2 class="uh2">Imkoniyatlar</h2>
+    <div class="uev uopp">
+      {opps.items.map((o: any) => (
+        <a href={o.url || '#'}><i></i><div><span>{o.type}</span><b>{o.title}</b>{o.deadline && <div class="umu">Muddat: {o.deadline}</div>}</div></a>
+      ))}
+    </div>
+  </>
+)}
+
+<div class="uend"><img src="/logo.png" alt="Updaily" width="120" height="30" /><div>Siz hammasini kördingiz</div></div>
+
+<script is:inline>
+(function(){fetch('/api/rates').then(function(r){return r.json()}).then(function(d){
+  var f=function(n){return n.toLocaleString('ru-RU',{minimumFractionDigits:2,maximumFractionDigits:2})};
+  var h=document.getElementById('rates2');if(!h)return;
+  h.innerHTML=d.rates.filter(function(x){return x.ccy==='USD'||x.ccy==='EUR'||x.ccy==='RUB'}).map(function(x){
+    return '<a class="uc" href="/rates"><span>'+x.ccy+'</span><b>'+f(x.rate)+'</b><small class="'+(x.diff>=0?'uup':'udn')+'">'+(x.diff>0?'+':'')+x.diff+'</small></a>'}).join('');
+}).catch(function(){})})();
+</script>
