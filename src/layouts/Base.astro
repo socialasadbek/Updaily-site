@@ -1,8 +1,9 @@
 ---
 import '../styles/global.css';
+import '../styles/updaily.css';
 import Icon from '../components/Icon.astro';
 import { settings } from '../lib/content';
-import { locales, hreflang, langName, langCode, categories, localePath, t, type Locale } from '../i18n/config';
+import { locales, hreflang, categories, localePath, t, type Locale } from '../i18n/config';
 import menu from '../data/menu.json';
 import banner from '../data/banner.json';
 
@@ -53,19 +54,11 @@ const year = new Date().getFullYear();
   <script type="application/ld+json" set:html={JSON.stringify(ld)} />
 </head>
 <body>
-<div class="strip"><a class="strip-in" href={L('/rates')}><span id="tdt">Toşkent</span><span id="tr"></span></a></div>
-<script is:inline>
-(function(){
-  var M=['yanvar','fevral','mart','aprel','may','iyun','iyul','avgust','sentyabr','oktyabr','noyabr','dekabr'];
-  function p(n){return (n<10?'0':'')+n}
-  function tk(){var d=new Date(Date.now()+18e6);document.getElementById('tdt').textContent='Toşkent · '+d.getUTCDate()+'-'+M[d.getUTCMonth()]+' · '+p(d.getUTCHours())+':'+p(d.getUTCMinutes())}
-  tk();setInterval(tk,30000);
-  fetch('/api/rates').then(function(r){return r.json()}).then(function(d){
-    var u=d.rates.find(function(x){return x.ccy==='USD'});if(!u)return;
-    document.getElementById('tr').innerHTML='USD <b>'+u.rate.toLocaleString('ru-RU',{maximumFractionDigits:2})+'</b> <span class="'+(u.diff>=0?'up':'dn')+'">'+(u.diff>=0?'▲':'▼')+Math.abs(u.diff)+'</span>';
-  }).catch(function(){});
-})();
-</script>
+  <div class="ustrip">
+    <a class="ustrip-in uw" href={L('/rates')}>
+      <span class="udot"></span><b id="tdt">Toşkent</b><span id="tr"></span>
+    </a>
+  </div>
   <div class="top-banner">
     {banner.type === 'video'
       ? <video src={banner.src} autoplay muted loop playsinline></video>
@@ -96,18 +89,6 @@ const year = new Date().getFullYear();
         <span class="dr-ic">📅</span>
         <span class="dr-txt">{t(locale, 'events')}</span>
       </a>
-      <details class="dr-row dr-lang">
-        <summary>
-          <span class="dr-ic">🌐</span>
-          <span class="dr-txt">{t(locale, 'lang')}</span>
-          <span class="dr-val">{langName[locale]}</span>
-        </summary>
-        <div class="dr-langlist">
-          {locales.map((l) => (
-            <a class={l === locale ? 'on' : ''} href={alts[l] ?? localePath(l)} hreflang={hreflang[l]}>{langName[l]}</a>
-          ))}
-        </div>
-      </details>
       <div class="dr-row dr-static">
         <span class="dr-ic">🌙</span>
         <span class="dr-txt">{t(locale, 'theme')}</span>
@@ -148,54 +129,67 @@ const year = new Date().getFullYear();
     <div class="small">{legal.map((i) => <a href={i.h}>{i.l}</a>)}</div>
   </aside>
   <label class="scrim" for="m"></label>
-  <header>
-    <div class="bar">
-      <a class="logo" href={L()} aria-label="Updaily"><img src="/logo.png" alt="Updaily" width="120" height="30" /></a>
-      <div class="g r">
-        <details class="lg">
-          <summary aria-label={t(locale, 'lang')}><Icon name="globe" /> {langCode[locale]}</summary>
-          <div class="lgm">{locales.map((l) => <a class={l === locale ? 'on' : ''} href={alts[l] ?? localePath(l)} hreflang={hreflang[l]}>{langName[l]}</a>)}</div>
-        </details>
-        <button class="ic search-ic" id="sbtn" type="button" aria-label={t(locale, 'search')}>⌕</button>
-        <button class="ic" id="th" type="button" aria-label={t(locale, 'theme')}>◐</button>
-        <label class="ic menu-desk" for="m" aria-label="Menu">☰</label>
-      </div>
-      <nav class="cats">
-        <label class="ic menu-mob" for="m" aria-label="Menu">☰</label>
-        <a class={path === L() ? 'on' : ''} href={L()}>{t(locale, 'home')}</a>
-        {menuItems.map((item) => (
-          <a class={item.slug === cat ? 'on' : ''} href={L(`/c/${item.slug}`)}>
-            {item.title[locale] || t(locale, item.slug)}
-          </a>
-        ))}
-      </nav>
-      <div class="spanel" id="spanel" hidden>
-        <div class="spanel-inner">
-          <div id="sui"></div>
-        </div>
+  <div class="uhead" role="banner">
+    <div class="uw uhd">
+      <a class="ulogo" href={L()} aria-label="Updaily"><img src="/logo.png" alt="Updaily" width="120" height="30" /></a>
+      <div class="uics">
+        <button class="uic" id="sbtn" type="button" aria-label={t(locale, 'search')}>
+          <svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="m20 20-4-4"/></svg>
+        </button>
+        <button class="uic" id="th" type="button" aria-label={t(locale, 'theme')}>
+          <svg viewBox="0 0 24 24"><path d="M20 14.5A8 8 0 0 1 9.5 4 8 8 0 1 0 20 14.5z"/></svg>
+        </button>
+        <label class="uic" for="m" aria-label="Menu">
+          <svg viewBox="0 0 24 24"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+        </label>
       </div>
     </div>
-  </header>
+    <nav class="uw unav">
+      <a class={path === L() ? 'on' : ''} href={L()}>{t(locale, 'home')}</a>
+      {menuItems.map((item) => (
+        <a class={item.slug === cat ? 'on' : ''} href={L(`/c/${item.slug}`)}>
+          {item.title[locale] || t(locale, item.slug)}
+        </a>
+      ))}
+    </nav>
+    <div class="uspanel" id="spanel" hidden>
+      <div class="uw"><div id="sui"></div></div>
+    </div>
+  </div>
   <slot />
-  <footer>
-    <div class="soc">{S.socials.map((s: any) => <a href={s.url} target="_blank" rel="noopener" aria-label={names[s.type] ?? s.type}><Icon name={s.type} /></a>)}</div>
-    <nav class="flinks">{info.concat(legal).map((i) => <a href={i.h}>{i.l}</a>)}</nav>
-    <p>© {year} Updaily.uz</p>
-    <p>{t(locale, 'editorIn')}: <a class="ul" href={c.editorLinkedin} target="_blank" rel="noopener">{c.editorName}</a></p>
-    <p>
-      <a class="ul" href={`mailto:${c.email}`}>{c.email}</a> ·
-      <a class="ul" href={c.telegram} target="_blank" rel="noopener">Telegram</a>
-    </p>
-    <p>{c.phones.map((p: string, i: number) => <><a class="ul" href={`tel:${p.replace(/[^\d+]/g, '')}`}>{p}</a>{i < c.phones.length - 1 && ' · '}</>)}</p>
-  </footer>
+  <div class="ufoot" role="contentinfo">
+    <div class="uw">
+      <div class="soc">{S.socials.map((s: any) => <a href={s.url} target="_blank" rel="noopener" aria-label={names[s.type] ?? s.type}><Icon name={s.type} /></a>)}</div>
+      <nav class="flinks">{info.concat(legal).map((i) => <a href={i.h}>{i.l}</a>)}</nav>
+      <p>© {year} Updaily.uz</p>
+      <p>{t(locale, 'editorIn')}: <a href={c.editorLinkedin} target="_blank" rel="noopener">{c.editorName}</a></p>
+      <p>
+        <a href={`mailto:${c.email}`}>{c.email}</a> ·
+        <a href={c.telegram} target="_blank" rel="noopener">Telegram</a>
+      </p>
+      <p>{c.phones.map((p: string, i: number) => <><a href={`tel:${p.replace(/[^\d+]/g, '')}`}>{p}</a>{i < c.phones.length - 1 && ' · '}</>)}</p>
+    </div>
+  </div>
   <script is:inline>
 (function(){
   var r=document.documentElement;
+
+  var M=['yanvar','fevral','mart','aprel','may','iyun','iyul','avgust','sentyabr','oktyabr','noyabr','dekabr'];
+  function p(n){return (n<10?'0':'')+n}
+  function tk(){var d=new Date(Date.now()+18e6),e=document.getElementById('tdt');
+    if(e)e.textContent='Toşkent · '+d.getUTCDate()+'-'+M[d.getUTCMonth()]+' · '+p(d.getUTCHours())+':'+p(d.getUTCMinutes())}
+  tk();setInterval(tk,30000);
+  fetch('/api/rates').then(function(x){return x.json()}).then(function(d){
+    var u=d.rates.find(function(x){return x.ccy==='USD'}),e=document.getElementById('tr');
+    if(!u||!e)return;
+    e.innerHTML='USD <b>'+u.rate.toLocaleString('ru-RU',{maximumFractionDigits:2})+'</b> <span class="'+(u.diff>=0?'uup':'udn')+'">'+(u.diff>=0?'▲':'▼')+' '+Math.abs(u.diff)+'</span>';
+  }).catch(function(){});
 
   var th=document.getElementById('th');
   if(th)th.addEventListener('click',function(){
     var n=r.dataset.theme==='dark'?'light':'dark';
     r.dataset.theme=n;try{localStorage.setItem('theme',n)}catch(e){}
+    var t2=document.getElementById('th2');if(t2)t2.checked=n==='dark';
   });
 
   var th2=document.getElementById('th2');
@@ -207,18 +201,14 @@ const year = new Date().getFullYear();
     });
   }
 
-  document.addEventListener('click',function(e){
-    var d=document.querySelector('.lg');if(d&&!d.contains(e.target))d.open=false;
-  });
-
   var now=Date.now();
   document.querySelectorAll('.ad').forEach(function(a){
     var s=a.dataset.start,e=a.dataset.end;
     if((s&&now<Date.parse(s))||(e&&now>Date.parse(e)))a.remove();
   });
 
-  var m=document.getElementById('ad-mid'),p=document.querySelectorAll('.prose>p')[1];
-  if(m&&p)p.after(m);
+  var m=document.getElementById('ad-mid'),pp=document.querySelectorAll('.prose>p')[1];
+  if(m&&pp)pp.after(m);
 
   var sb=document.getElementById('sbtn'),sp=document.getElementById('spanel'),sui=document.getElementById('sui'),pf=false;
 
@@ -252,9 +242,3 @@ const year = new Date().getFullYear();
   </script>
 </body>
 </html>
-<style is:global>
-.lg,.dr-lang{display:none!important}
-.strip{background:#0f1a2b;color:#cfd6e6;font-size:13px}
-.strip-in{display:flex;gap:16px;align-items:center;max-width:1280px;margin:0 auto;padding:0 16px;height:34px;color:inherit;text-decoration:none;white-space:nowrap;overflow:auto}
-.strip b{color:#fff}.strip .up{color:#34d399}.strip .dn{color:#f87171}
-</style>
