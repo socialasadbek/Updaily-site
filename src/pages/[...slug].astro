@@ -8,6 +8,8 @@ import EventItem from '../components/EventItem.astro';
 import Icon from '../components/Icon.astro';
 import { locales, defaultLocale, categories, localePath, months, t, type Locale } from '../i18n/config';
 import { allArticles, byLocale, slugOf, alternates, readMin, fmtDate, articleUrl, eventsFor, getPage, PAGE_SLUGS, settings } from '../lib/content';
+import deals from '../data/deals.json';
+import opps from '../data/opportunities.json';
 
 export async function getStaticPaths() {
   const all = await allArticles();
@@ -47,6 +49,9 @@ function loadRates(){
     var h=document.getElementById('rates');
     if(h)h.innerHTML=d.rates.filter(function(x){return x.ccy==='USD'||x.ccy==='EUR'}).map(function(x){
       return '<div><b>'+x.ccy+'</b>'+f(x.rate)+' <small class="'+(x.diff>=0?'up':'')+'">'+(x.diff>0?'+':'')+x.diff+'</small></div>'}).join('');
+    var h2=document.getElementById('rates2');
+    if(h2)h2.innerHTML=d.rates.filter(function(x){return x.ccy==='USD'||x.ccy==='EUR'||x.ccy==='RUB'}).map(function(x){
+      return '<a class="rc" href="/rates"><span>'+x.ccy+'</span><b>'+f(x.rate)+'</b><small class="'+(x.diff>=0?'up':'dn')+'">'+(x.diff>0?'+':'')+x.diff+'</small></a>'}).join('');
     var t=document.getElementById('rt');
     if(t){t.innerHTML=d.rates.map(function(x){
       return '<tr><td><b>'+x.ccy+'</b></td><td>'+f(x.rate)+'</td><td class="'+(x.diff>=0?'up':'dn')+'">'+(x.diff>0?'+':'')+x.diff+'</td></tr>'}).join('');
@@ -61,6 +66,8 @@ setInterval(loadRates, 60000);
   const feat = mine.filter((a) => a.data.featured).slice(0, 5);
   const slides = feat.length ? feat : mine.slice(0, 5);
   const { up } = await eventsFor(locale);
+  const startups = mine.filter((a) => a.data.category === 'startups').slice(0, 3);
+  const research = mine.filter((a) => a.data.category === 'research').slice(0, 3);
   return (
     <Base locale={locale} title="Updaily — Startup & Business Media" description={t(locale, 'latest')} path={L()} alts={allLocales('/')}>
       <div class="ticker">
@@ -108,11 +115,58 @@ setInterval(loadRates, 60000);
           </>
         ))}
         {mine.length > 15 && <button class="more" id="more" type="button">{t(locale, 'more')}</button>}
+
+        <section>
+          <h2 class="h2">Valyuta kursi</h2>
+          <div class="rcards" id="rates2"></div>
+        </section>
+
+        {deals.items.length > 0 && (
+          <section>
+            <h2 class="h2">Bitimlar</h2>
+            {deals.items.map((d: any) => (
+              <a class="deal" href={d.url || '#'}><b>{d.amount}</b><span>{d.title}<small>{d.date}</small></span></a>
+            ))}
+          </section>
+        )}
+
+        <section class="daily">
+          <div><b>Updaily Daily</b><p>Har tong — eng muhim xabarlar, tört daqiqada.</p></div>
+          <a href="https://t.me/UpDaily_uz" target="_blank" rel="noopener">Obuna böliş</a>
+        </section>
+
         {up.length > 0 && (
           <section>
             <h2 class="h2">{t(locale, 'events')}</h2>
             {up.slice(0, 5).map((e) => <EventItem e={e} locale={locale} />)}
             <a class="alllink" href={L('/events')}>{t(locale, 'calendar')} →</a>
+          </section>
+        )}
+
+        {startups.length > 0 && (
+          <section>
+            <h2 class="h2">{t(locale, 'startups')}</h2>
+            {startups.map((a) => <Row a={a} locale={locale} />)}
+            <a class="alllink" href={L('/c/startups')}>Barçasi →</a>
+          </section>
+        )}
+
+        {research.length > 0 && (
+          <section>
+            <h2 class="h2">Tahlillar</h2>
+            {research.map((a) => <Row a={a} locale={locale} />)}
+            <a class="alllink" href={L('/c/research')}>Barçasi →</a>
+          </section>
+        )}
+
+        {opps.items.length > 0 && (
+          <section>
+            <h2 class="h2">Imkoniyatlar</h2>
+            <div class="opps">
+              {opps.items.map((o: any) => (
+                <a class="opp" href={o.url || '#'}><span>{o.type}</span><b>{o.title}</b><small>{o.deadline && 'Muddat: ' + o.deadline}</small></a>
+              ))}
+            </div>
           </section>
         )}
       </main>
@@ -335,7 +389,7 @@ setInterval(loadRates, 60000);
         </article>
         <aside class="art-side">
           <h2 class="art-side-title">Tavsiya etamiz</h2>
-          {mine.filter((x) => x.id !== a.id).slice(0, 6).map((x) => (
+          {mine.filter((x) => x.id !== a.id && x.data.category === d.category).slice(0, 6).map((x) => (
             <a class="art-rec" href={articleUrl(x)}>
               {x.data.cover && <img src={x.data.cover} alt={x.data.coverAlt ?? x.data.title} width="120" height="75" loading="lazy" />}
               <div>
@@ -425,6 +479,23 @@ setInterval(loadRates, 60000);
     .hero-split { grid-template-columns: 1fr; }
     .hero-main .slider img { height: auto; aspect-ratio: 16 / 9; }
   }
+
+  .rcards { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; }
+  .rcards :global(.rc) { display: block; border: 1px solid rgba(128, 128, 128, .25); border-radius: 14px; padding: 12px; color: inherit; text-decoration: none; }
+  .rcards :global(.rc b) { display: block; font-size: 20px; }
+  .rcards :global(.up) { color: #12a150; }
+  .rcards :global(.dn) { color: #e11d2e; }
+  .deal { display: flex; gap: 14px; padding: 12px 0; border-bottom: 1px solid rgba(128, 128, 128, .25); color: inherit; text-decoration: none; }
+  .deal b { color: #e11d2e; min-width: 84px; }
+  .deal small { display: block; opacity: .6; }
+  .daily { background: #e11d2e; color: #fff; border-radius: 16px; padding: 18px; display: flex; justify-content: space-between; align-items: center; gap: 12px; margin: 24px 0; }
+  .daily b { font-size: 20px; }
+  .daily p { margin: 4px 0 0; opacity: .92; font-size: 14px; }
+  .daily a { background: #fff; color: #e11d2e; font-weight: 700; padding: 10px 16px; border-radius: 99px; text-decoration: none; white-space: nowrap; }
+  .opps { display: flex; gap: 12px; overflow-x: auto; }
+  .opp { flex: 0 0 240px; border: 1px solid rgba(128, 128, 128, .25); border-radius: 14px; padding: 14px; color: inherit; text-decoration: none; }
+  .opp span { color: #12a150; font-weight: 700; font-size: 13px; }
+  .opp b { display: block; margin: 4px 0; }
 
   .art-layout {
     display: grid;
