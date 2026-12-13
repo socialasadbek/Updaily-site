@@ -8,10 +8,6 @@ import { locales, hreflang, langName, categories, localePath, t, type Locale } f
 import menu from '../data/menu.json';
 import banner from '../data/banner.json';
 
-// OneSignal App ID ni shu yerga qo'ying (OneSignal -> Settings -> Keys & IDs)
-const ONESIGNAL_APP_ID = 'PASTE_ONESIGNAL_APP_ID';
-const pushOn = !ONESIGNAL_APP_ID.startsWith('PASTE');
-
 const menuItems = menu.items.filter((i) => (categories as readonly string[]).includes(i.slug));
 const catIc: Record<string, [string, string]> = {
   news: ['nw', '#e31e30'], articles: ['pn', '#7c3aed'], startups: ['tr', '#12a150'], business: ['br', '#f59e0b'],
@@ -64,25 +60,6 @@ const bOn = B.active !== false && !!B.src;
   <meta name="twitter:card" content="summary_large_image" />
   <link rel="icon" href="/favicon.png" />
   <script type="application/ld+json" set:html={JSON.stringify(ld)} />
-  {pushOn && <script is:inline src="https://cdn.onesignal.com/sdks/web/v16/OneSignalSDK.page.js" defer></script>}
-  {pushOn && (
-    <script define:vars={{ appId: ONESIGNAL_APP_ID }}>
-      window.OneSignalDeferred = window.OneSignalDeferred || [];
-      OneSignalDeferred.push(async function (OS) {
-        await OS.init({ appId: appId, serviceWorkerPath: 'OneSignalSDKWorker.js', notifyButton: { enable: false } });
-        var t = document.getElementById('pushTgl');
-        if (!t) return;
-        var sync = function () { t.classList.toggle('on', !!OS.User.PushSubscription.optedIn); };
-        sync();
-        OS.User.PushSubscription.addEventListener('change', sync);
-        t.addEventListener('click', async function () {
-          if (OS.User.PushSubscription.optedIn) { await OS.User.PushSubscription.optOut(); }
-          else { await OS.Notifications.requestPermission(); await OS.User.PushSubscription.optIn(); }
-          sync();
-        });
-      });
-    </script>
-  )}
 </head>
 <body>
   <div class="ustrip">
@@ -90,13 +67,16 @@ const bOn = B.active !== false && !!B.src;
       <span class="udot"></span><b id="tdt">Toşkent</b><span id="tr"></span>
     </a>
   </div>
-  <div class="top-banner">
-    {banner.type === 'video'
-      ? <video src={banner.src} autoplay muted loop playsinline></video>
-      : banner.link
-        ? <a href={banner.link} target="_blank" rel="noopener"><img src={banner.src} alt={banner.alt || 'Reklama'} /></a>
-        : <img src={banner.src} alt={banner.alt || 'Reklama'} />}
-  </div>
+
+  {bOn && (
+    <div class="top-banner" data-start={B.start ?? ''} data-end={B.end ?? ''} hidden={!!(B.start || B.end)}>
+      {B.type === 'video'
+        ? <video src={B.src} autoplay muted loop playsinline></video>
+        : B.link
+          ? <a href={B.link} target="_blank" rel="noopener"><img src={B.src} alt={B.alt || 'Reklama'} /></a>
+          : <img src={B.src} alt={B.alt || 'Reklama'} />}
+    </div>
+  )}
 
   <aside id="dm" class="dm" aria-hidden="true">
     <div class="dm-h"><h2>Menyu</h2><button id="dmx" class="dm-x" type="button" aria-label="Yopish">✕</button></div>
@@ -136,13 +116,6 @@ const bOn = B.active !== false && !!B.src;
         <span class="dm-l">Tungi rejim</span>
         <button id="th2" class="dm-tg" type="button" aria-label="Tungi rejim"></button>
       </div>
-      {pushOn && (
-        <div class="dm-r">
-          <span class="dm-i" style="background:#f59e0b1f;color:#f59e0b"><Ic k="bl" /></span>
-          <span class="dm-l">Bildirishnomalar</span>
-          <button id="pushTgl" class="dm-tg" type="button" aria-label="Bildirishnomalar"></button>
-        </div>
-      )}
       <div class="dm-r">
         <Ic k="tx" /><span class="dm-l">Matn ölçami</span>
         <div class="dm-seg" id="zseg"><button type="button" data-z="0.92">S</button><button type="button" data-z="1" class="on">M</button><button type="button" data-z="1.12">L</button></div>
@@ -198,7 +171,9 @@ const bOn = B.active !== false && !!B.src;
       <div class="uw"><div id="sui"></div></div>
     </div>
   </div>
+
   <slot />
+
   <div class="ufoot" role="contentinfo">
     <div class="uw">
       <div class="soc">{S.socials.map((s: any) => <a href={s.url} target="_blank" rel="noopener" aria-label={names[s.type] ?? s.type}><Icon name={s.type} /></a>)}</div>
@@ -212,6 +187,7 @@ const bOn = B.active !== false && !!B.src;
       <p>{c.phones.map((p: string, i: number) => <><a href={`tel:${p.replace(/[^\d+]/g, '')}`}>{p}</a>{i < c.phones.length - 1 && ' · '}</>)}</p>
     </div>
   </div>
+
   <script is:inline>
 (function(){
   var r=document.documentElement;
@@ -255,6 +231,11 @@ const bOn = B.active !== false && !!B.src;
   document.querySelectorAll('.ad').forEach(function(a){
     var s=a.dataset.start,e=a.dataset.end;
     if((s&&now<Date.parse(s))||(e&&now>Date.parse(e)))a.remove();
+  });
+
+  document.querySelectorAll('.top-banner[data-start],.top-banner[data-end]').forEach(function(a){
+    var s=a.dataset.start,e=a.dataset.end,n=Date.now();
+    if((s&&n<Date.parse(s))||(e&&n>Date.parse(e)))a.remove();else a.hidden=false;
   });
 
   var m=document.getElementById('ad-mid'),pp=document.querySelectorAll('.prose>p')[1];
