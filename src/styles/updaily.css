@@ -154,3 +154,4 @@ img,video,iframe{max-width:100%}
 .ub-c{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:18px}
 .ub-c span{border:1px solid rgba(255,255,255,.45);border-radius:99px;padding:4px 12px;font-size:13px;font-weight:600}
 .ub-a{display:inline-block;background:#fff;color:#e31e30;font-weight:800;padding:12px 20px;border-radius:99px;text-decoration:none}
+.uend h3{color:var(--utx)}
