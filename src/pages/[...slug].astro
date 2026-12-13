@@ -7,6 +7,7 @@ import Ad from '../components/Ad.astro';
 import EventItem from '../components/EventItem.astro';
 import Icon from '../components/Icon.astro';
 import HomeBlocks from '../components/HomeBlocks.astro';
+import AuthorBar from '../components/AuthorBar.astro';
 import { locales, defaultLocale, categories, localePath, months, t, type Locale } from '../i18n/config';
 import { allArticles, byLocale, slugOf, alternates, readMin, fmtDate, articleUrl, eventsFor, getPage, PAGE_SLUGS, settings } from '../lib/content';
 
@@ -62,13 +63,7 @@ setInterval(loadRates, 60000);
   return (
     <Base locale={locale} title="Updaily — Startup & Business Media" description={t(locale, 'latest')} path={L()} alts={allLocales('/')}>
       <main class="uw">
-        <div class="uticker">
-  <div class="uticker-track">
-    {[...mine.slice(0, 10), ...mine.slice(0, 10)].map((a) => (
-      <a href={articleUrl(a)}>{a.data.title}</a>
-    ))}
-  </div>
-</div>
+        <Ad slot="home-top" locale={locale} />
         <div class="ugrid">
           {hero && (
             <a class="uhero" href={articleUrl(hero)}>
@@ -87,6 +82,13 @@ setInterval(loadRates, 60000);
                 </a>
               ))}
             </div>
+          </div>
+        </div>
+        <div class="uticker">
+          <div class="uticker-track">
+            {[...mine.slice(0, 10), ...mine.slice(0, 10)].map((a) => (
+              <a href={articleUrl(a)}>{a.data.title}</a>
+            ))}
           </div>
         </div>
         <Ad slot="home-middle" locale={locale} />
@@ -239,6 +241,7 @@ setInterval(loadRates, 60000);
   const d = a.data;
   const { up } = await eventsFor(locale);
   const author = authors.find((x) => x.id === d.author);
+  const authorCount = author ? mine.filter((x) => x.data.author === author.id).length : 0;
   const url = `${site}${articleUrl(a)}`;
   const desc = d.seoDescription ?? d.summary ?? (a.body ?? '').replace(/\s+/g, ' ').slice(0, 160);
   const yt = d.video?.match(/(?:youtube\.com\/(?:watch\?v=|embed\/|shorts\/)|youtu\.be\/)([\w-]{11})/)?.[1];
@@ -276,6 +279,16 @@ setInterval(loadRates, 60000);
               <img class="cover" src={d.cover} alt={d.coverAlt ?? d.title} width="1280" height="720" fetchpriority="high" />
             )}
             <Share url={url} title={d.title} locale={locale} />
+            {author && (
+              <AuthorBar
+                href={L(`/author/${author.id}`)}
+                name={author.data.name}
+                role={author.data.role}
+                photo={author.data.photo}
+                count={authorCount}
+                right={`${readMin(a.body)} ${t(locale, 'minRead')}`}
+              />
+            )}
             {(d.summary || d.keyPoints.length > 0) && (
               <div class="keybox">
                 <b>{t(locale, 'summary')}</b>
@@ -291,15 +304,23 @@ setInterval(loadRates, 60000);
                 <ul class="src">{d.sources.map((s) => <li><a href={s.url} rel="noopener" target="_blank">{s.title}</a></li>)}</ul>
               </>
             )}
-            <hr />
-            <div class="lbl">{t(locale, 'author')}</div>
-            {author ? (
-              <a class="author" href={L(`/author/${author.id}`)}>
-                {author.data.photo && <img src={author.data.photo} alt={author.data.name} width="48" height="48" />}
-                <span>{author.data.name}{author.data.role && <small>{author.data.role}</small>}</span>
-              </a>
-            ) : <div class="author"><span>Updaily</span></div>}
-            <a class="rep" href={mail}>{t(locale, 'report')}</a>
+            <div class="aucard">
+              <div class="aulbl">{t(locale, 'author')}</div>
+              {author ? (
+                <>
+                  <AuthorBar
+                    href={L(`/author/${author.id}`)}
+                    name={author.data.name}
+                    role={author.data.role}
+                    photo={author.data.photo}
+                    count={authorCount}
+                  />
+                  {author.data.bio && <p class="aubio">{author.data.bio}</p>}
+                  <a class="aubtn" href={L(`/author/${author.id}`)}>Muallifning barça maqolalari →</a>
+                </>
+              ) : <AuthorBar href={L()} name="Updaily" role="Tahririyat" />}
+              <a class="aurep" href={mail}>{t(locale, 'report')}</a>
+            </div>
             {d.tags.length > 0 && (<><div class="lbl">{t(locale, 'tags')}</div><div class="tags">{d.tags.map((x) => <span>#{x}</span>)}</div></>)}
             <h2 class="uh2">{t(locale, 'follow')}</h2>
             <div class="fo-row">
