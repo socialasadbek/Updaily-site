@@ -1,0 +1,23 @@
+---
+const { k } = Astro.props as { k: string };
+const P: Record<string, string> = {
+  nw: '<path d="M5 4h14v16H5zM8 8h8M8 12h8M8 16h5"/>',
+  pn: '<path d="M4 20h4L19 9l-4-4L4 16z"/>',
+  tr: '<path d="M3 17l6-6 4 4 8-8M15 7h6v6"/>',
+  br: '<rect x="3" y="7" width="18" height="13" rx="3"/><path d="M9 7V5h6v2"/>',
+  cu: '<circle cx="9" cy="9" r="6"/><path d="M15.5 10a6 6 0 1 1-5.5 8.5"/>',
+  cp: '<rect x="7" y="7" width="10" height="10" rx="2"/><path d="M9 3v4M15 3v4M9 17v4M15 17v4M3 9h4M3 15h4M17 9h4M17 15h4"/>',
+  ba: '<path d="M5 20V10M12 20V4M19 20v-7"/>',
+  us: '<circle cx="9" cy="8" r="3.5"/><path d="M2.5 20a6.5 6.5 0 0 1 13 0M16 4.5a3.5 3.5 0 0 1 0 7M18 14a6 6 0 0 1 3.5 6"/>',
+  ca: '<rect x="3" y="5" width="18" height="16" rx="3"/><path d="M3 10h18M8 3v4M16 3v4"/>',
+  tg: '<path d="M21 4 3 11l6 2 2 6 3-4 5 4z"/>',
+  ad: '<path d="M3 10v4h4l7 4V6L7 10zM17 9a4 4 0 0 1 0 6"/>',
+  s: '<circle cx="11" cy="11" r="7"/><path d="m20 20-4-4"/>',
+  m: '<path d="M20 14.5A8 8 0 0 1 9.5 4 8 8 0 1 0 20 14.5z"/>',
+  bl: '<path d="M6 17V11a6 6 0 0 1 12 0v6l2 2H4zM10 21h4"/>',
+  tx: '<path d="M5 6V4h14v2M12 4v16M9 20h6"/>',
+  gl: '<circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3a14 14 0 0 1 0 18M12 3a14 14 0 0 0 0 18"/>',
+  ch: '<path d="m9 6 6 6-6 6"/>',
+};
+---
+<svg class="di" viewBox="0 0 24 24" set:html={P[k] ?? ''} />
