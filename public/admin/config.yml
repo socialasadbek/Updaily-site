@@ -81,8 +81,6 @@ collections:
           - { label: Havola, name: url, widget: string }
       - { label: "Muhim (bosh sahifa slayderi)", name: featured, widget: boolean, default: false }
       - { label: "Homiylik materiali", name: sponsored, widget: boolean, default: false }
-      - { label: "Push yuborilsin (obunachilarga bildirishnoma)", name: push, widget: boolean, default: false, hint: "Yoqilsa, maqola nashr bo'lganda bir marta bildirishnoma ketadi" }
-      - { label: Push yuborilgan, name: pushed, widget: hidden, default: false }
       - { label: Nashr qilingan, name: published, widget: boolean, default: true }
       - { label: SEO sarlavha, name: seoTitle, widget: string, required: false }
       - { label: SEO tavsif, name: seoDescription, widget: text, required: false }
