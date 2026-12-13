@@ -117,3 +117,8 @@ body{zoom:var(--z,1)}
 .dm-logo img{height:28px;width:auto;display:block}
 .dm-f small{display:block;color:var(--umu);margin-top:12px;font-size:12.5px;line-height:1.7}
 .dm-f small a{color:var(--umu);text-decoration:none}
+html,body{max-width:100%;overflow-x:clip}
+img,video,iframe{max-width:100%}
+.ucards{grid-template-columns:repeat(3,minmax(0,1fr))}
+.uc b{font-size:clamp(15px,4.6vw,22px);white-space:nowrap}
+.ugrid>*,.ulay>*{min-width:0}
