@@ -1,43 +1,16 @@
-slug:
-  encoding: "ascii"
-  clean_accents: true
-  sanitize_replacement: "-" 
 backend:
   name: github
   repo: socialasadbek/Updaily-site
   branch: main
-  - name: deals_opps
-    label: Bitimlar va imkoniyatlar
-    files:
-      - name: deals
-        label: Bitimlar
-        file: src/data/deals.json
-        format: json
-        fields:
-          - label: Bitimlar
-            name: items
-            widget: list
-            fields:
-              - { label: Summa, name: amount, widget: string, hint: "Masalan: $100 mln" }
-              - { label: Sarlavha, name: title, widget: string }
-              - { label: Sana, name: date, widget: string, hint: "Masalan: 12-dekabr" }
-              - { label: Havola, name: url, widget: string, required: false }
-      - name: opps
-        label: Imkoniyatlar
-        file: src/data/opportunities.json
-        format: json
-        fields:
-          - label: Imkoniyatlar
-            name: items
-            widget: list
-            fields:
-              - { label: Turi, name: type, widget: select, options: [Grant, Stipendiya, Akseleratsiya, Tanlov] }
-              - { label: Sarlavha, name: title, widget: string }
-              - { label: Muddat, name: deadline, widget: string, required: false }
-              - { label: Havola, name: url, widget: string, required: false }
+
 media_folder: public/uploads
 public_folder: /uploads
 site_url: https://updaily.uz
+
+slug:
+  encoding: ascii
+  clean_accents: true
+  sanitize_replacement: "-"
 
 collections:
   - name: menu
@@ -58,9 +31,9 @@ collections:
                 widget: object
                 fields:
                   - { label: "O'zbek (lotin)", name: uz, widget: string }
-                  - { label: "Ўзбек (кирилл)", name: cyrl, widget: string }
-                  - { label: Русский, name: ru, widget: string }
-                  - { label: English, name: en, widget: string }
+                  - { label: "Ўзбек (кирилл)", name: cyrl, widget: string, required: false }
+                  - { label: Русский, name: ru, widget: string, required: false }
+                  - { label: English, name: en, widget: string, required: false }
 
   - name: banner
     label: Tepadagi reklama
@@ -85,7 +58,7 @@ collections:
     summary: "{{title}} ({{date}})"
     fields:
       - { label: Sarlavha, name: title, widget: string }
-      - { label: "Tarjima kaliti", name: translationKey, widget: string, required: false, hint: "Boshqa tillardagi shu maqola bilan bir xil yozing (masalan: ai-startap-2026). Tillarni bog'laydi." }
+      - { label: "Tarjima kaliti", name: translationKey, widget: string, required: false, hint: "Boshqa tillardagi shu maqola bilan bir xil yozing. Tillarni bog'laydi." }
       - { label: "Nashr sanasi (Toshkent vaqti)", name: date, widget: datetime, picker_utc: true }
       - { label: Yangilangan sana, name: updated, widget: datetime, picker_utc: true, required: false }
       - { label: Muallif, name: author, widget: relation, collection: authors, search_fields: [name], value_field: "{{slug}}", display_fields: [name], required: false }
@@ -93,125 +66,11 @@ collections:
         name: category
         widget: select
         options: [news, articles, startups, business, investments, technology, research, interviews]
-      - { label: Muqova rasmi, name: cover, widget: image, required: false, hint: "16:9 format: 1280×720 px, JPG yoki WebP, 500 KB gacha. Boshqa o'lcham avtomatik 16:9 ga kesiladi." }
+      - { label: Muqova rasmi, name: cover, widget: image, required: false, hint: "16:9 format: 1280×720 px, JPG yoki WebP, 500 KB gacha." }
       - { label: "YouTube video (ixtiyoriy)", name: video, widget: string, required: false, hint: "YouTube havolasini qo'ying. Kiritilsa, muqova rasm o'rniga video chiqadi." }
       - { label: Rasm tavsifi (alt), name: coverAlt, widget: string, required: false }
       - { label: "Qisqacha (2-3 gap)", name: summary, widget: text, required: false }
-      - { label: "Asosiy fikrlar", name: keyPoints, widget: list, required: false, hint: "3-4 ta qisqa band. AI qidiruv va o'quvchi uchun foydali." }
-      - { label: Teglar, name: tags, widget: list, required: false }
-      - label: Manbalar
-        name: sources
-        widget: list
-        required: false
-        fields:
-          - { label: Nomi, name: title, widget: string }
-          - { label: Havola, name: url, widget: string }
-      - { label: "Muhim (bosh sahifa slayderi)", name: featured, widget: boolean, default: false }
-      - { label: "Homiylik materiali", name: sponsored, widget: boolean, default: false }
-      - { label: Nashr qilingan, name: published, widget: boolean, default: true }
-      - { label: SEO sarlavha, name: seoTitle, widget: string, required: false }
-      - { label: SEO tavsif, name: seoDescription, widget: text, required: false }
-      - { label: Matn, name: body, widget: markdown, hint: "Matnni belgilab havola tugmasini bosing." }
-
-  - name: articles_cyrl
-    label: "Maqolalar — Ўзбек (кирилл)"
-    folder: src/content/articles/cyrl
-    create: true
-    slug: "{{slug}}"
-    extension: md
-    format: frontmatter
-    summary: "{{title}} ({{date}})"
-    fields:
-      - { label: Sarlavha, name: title, widget: string }
-      - { label: "Tarjima kaliti", name: translationKey, widget: string, required: false, hint: "Boshqa tillardagi shu maqola bilan bir xil yozing (masalan: ai-startap-2026). Tillarni bog'laydi." }
-      - { label: "Nashr sanasi (Toshkent vaqti)", name: date, widget: datetime, picker_utc: true }
-      - { label: Yangilangan sana, name: updated, widget: datetime, picker_utc: true, required: false }
-      - { label: Muallif, name: author, widget: relation, collection: authors, search_fields: [name], value_field: "{{slug}}", display_fields: [name], required: false }
-      - label: Bo'lim
-        name: category
-        widget: select
-        options: [news, articles, startups, business, investments, technology, research, interviews]
-      - { label: Muqova rasmi, name: cover, widget: image, required: false, hint: "16:9 format: 1280×720 px, JPG yoki WebP, 500 KB gacha. Boshqa o'lcham avtomatik 16:9 ga kesiladi." }
-      - { label: "YouTube video (ixtiyoriy)", name: video, widget: string, required: false, hint: "YouTube havolasini qo'ying. Kiritilsa, muqova rasm o'rniga video chiqadi." }
-      - { label: Rasm tavsifi (alt), name: coverAlt, widget: string, required: false }
-      - { label: "Qisqacha (2-3 gap)", name: summary, widget: text, required: false }
-      - { label: "Asosiy fikrlar", name: keyPoints, widget: list, required: false, hint: "3-4 ta qisqa band. AI qidiruv va o'quvchi uchun foydali." }
-      - { label: Teglar, name: tags, widget: list, required: false }
-      - label: Manbalar
-        name: sources
-        widget: list
-        required: false
-        fields:
-          - { label: Nomi, name: title, widget: string }
-          - { label: Havola, name: url, widget: string }
-      - { label: "Muhim (bosh sahifa slayderi)", name: featured, widget: boolean, default: false }
-      - { label: "Homiylik materiali", name: sponsored, widget: boolean, default: false }
-      - { label: Nashr qilingan, name: published, widget: boolean, default: true }
-      - { label: SEO sarlavha, name: seoTitle, widget: string, required: false }
-      - { label: SEO tavsif, name: seoDescription, widget: text, required: false }
-      - { label: Matn, name: body, widget: markdown, hint: "Matnni belgilab havola tugmasini bosing." }
-
-  - name: articles_ru
-    label: "Maqolalar — Русский"
-    folder: src/content/articles/ru
-    create: true
-    slug: "{{slug}}"
-    extension: md
-    format: frontmatter
-    summary: "{{title}} ({{date}})"
-    fields:
-      - { label: Sarlavha, name: title, widget: string }
-      - { label: "Tarjima kaliti", name: translationKey, widget: string, required: false, hint: "Boshqa tillardagi shu maqola bilan bir xil yozing (masalan: ai-startap-2026). Tillarni bog'laydi." }
-      - { label: "Nashr sanasi (Toshkent vaqti)", name: date, widget: datetime, picker_utc: true }
-      - { label: Yangilangan sana, name: updated, widget: datetime, picker_utc: true, required: false }
-      - { label: Muallif, name: author, widget: relation, collection: authors, search_fields: [name], value_field: "{{slug}}", display_fields: [name], required: false }
-      - label: Bo'lim
-        name: category
-        widget: select
-        options: [news, articles, startups, business, investments, technology, research, interviews]
-      - { label: Muqova rasmi, name: cover, widget: image, required: false, hint: "16:9 format: 1280×720 px, JPG yoki WebP, 500 KB gacha. Boshqa o'lcham avtomatik 16:9 ga kesiladi." }
-      - { label: "YouTube video (ixtiyoriy)", name: video, widget: string, required: false, hint: "YouTube havolasini qo'ying. Kiritilsa, muqova rasm o'rniga video chiqadi." }
-      - { label: Rasm tavsifi (alt), name: coverAlt, widget: string, required: false }
-      - { label: "Qisqacha (2-3 gap)", name: summary, widget: text, required: false }
-      - { label: "Asosiy fikrlar", name: keyPoints, widget: list, required: false, hint: "3-4 ta qisqa band. AI qidiruv va o'quvchi uchun foydali." }
-      - { label: Teglar, name: tags, widget: list, required: false }
-      - label: Manbalar
-        name: sources
-        widget: list
-        required: false
-        fields:
-          - { label: Nomi, name: title, widget: string }
-          - { label: Havola, name: url, widget: string }
-      - { label: "Muhim (bosh sahifa slayderi)", name: featured, widget: boolean, default: false }
-      - { label: "Homiylik materiali", name: sponsored, widget: boolean, default: false }
-      - { label: Nashr qilingan, name: published, widget: boolean, default: true }
-      - { label: SEO sarlavha, name: seoTitle, widget: string, required: false }
-      - { label: SEO tavsif, name: seoDescription, widget: text, required: false }
-      - { label: Matn, name: body, widget: markdown, hint: "Matnni belgilab havola tugmasini bosing." }
-
-  - name: articles_en
-    label: "Maqolalar — English"
-    folder: src/content/articles/en
-    create: true
-    slug: "{{slug}}"
-    extension: md
-    format: frontmatter
-    summary: "{{title}} ({{date}})"
-    fields:
-      - { label: Sarlavha, name: title, widget: string }
-      - { label: "Tarjima kaliti", name: translationKey, widget: string, required: false, hint: "Boshqa tillardagi shu maqola bilan bir xil yozing (masalan: ai-startap-2026). Tillarni bog'laydi." }
-      - { label: "Nashr sanasi (Toshkent vaqti)", name: date, widget: datetime, picker_utc: true }
-      - { label: Yangilangan sana, name: updated, widget: datetime, picker_utc: true, required: false }
-      - { label: Muallif, name: author, widget: relation, collection: authors, search_fields: [name], value_field: "{{slug}}", display_fields: [name], required: false }
-      - label: Bo'lim
-        name: category
-        widget: select
-        options: [news, articles, startups, business, investments, technology, research, interviews]
-      - { label: Muqova rasmi, name: cover, widget: image, required: false, hint: "16:9 format: 1280×720 px, JPG yoki WebP, 500 KB gacha. Boshqa o'lcham avtomatik 16:9 ga kesiladi." }
-      - { label: "YouTube video (ixtiyoriy)", name: video, widget: string, required: false, hint: "YouTube havolasini qo'ying. Kiritilsa, muqova rasm o'rniga video chiqadi." }
-      - { label: Rasm tavsifi (alt), name: coverAlt, widget: string, required: false }
-      - { label: "Qisqacha (2-3 gap)", name: summary, widget: text, required: false }
-      - { label: "Asosiy fikrlar", name: keyPoints, widget: list, required: false, hint: "3-4 ta qisqa band. AI qidiruv va o'quvchi uchun foydali." }
+      - { label: "Asosiy fikrlar", name: keyPoints, widget: list, required: false, hint: "3-4 ta qisqa band." }
       - { label: Teglar, name: tags, widget: list, required: false }
       - label: Manbalar
         name: sources
@@ -237,12 +96,12 @@ collections:
     summary: "{{title}} ({{date}})"
     fields:
       - { label: Nomi, name: title, widget: string }
-      - { label: "Sana", name: "date", widget: "datetime", type: "date" }
+      - { label: Sana, name: date, widget: datetime, type: date }
       - { label: Boshlanish vaqti, name: time, widget: string, required: false, hint: "Masalan: 18:00" }
       - { label: Rasm, name: image, widget: image, required: false, hint: "16:9 format: 1280×720 px, JPG yoki WebP, 500 KB gacha." }
       - { label: "Qisqacha ma'lumot", name: summary, widget: text, required: false }
       - { label: Joy nomi, name: place, widget: string, required: false, hint: "Masalan: HUMO arena, Toshkent" }
-      - { label: Xarita havolasi, name: map, widget: string, required: false, hint: "Google yoki Yandex xaritadagi Ulashish havolasi. Bo'sh qolsa, joy nomi bo'yicha qidiruv ochiladi." }
+      - { label: Xarita havolasi, name: map, widget: string, required: false, hint: "Google yoki Yandex xaritadagi Ulashish havolasi." }
       - { label: "Ro'yxatdan o'tish yoki sayt havolasi", name: url, widget: string, required: false }
       - { label: Til, name: lang, widget: select, options: [all, uz, cyrl, ru, en], default: all, hint: "all = hamma tilda ko'rinadi" }
       - { label: "To'liq ma'lumot", name: body, widget: markdown, required: false }
@@ -277,44 +136,35 @@ collections:
       - { label: "Tavsif (SEO)", name: description, widget: text, required: false }
       - { label: Matn, name: body, widget: markdown }
 
-  - name: pages_cyrl
-    label: "Sahifalar — Ўзбек (кирилл)"
-    folder: src/content/pages/cyrl
-    create: true
-    slug: "{{slug}}"
-    extension: md
-    format: frontmatter
-    summary: "{{title}}"
-    fields:
-      - { label: Sarlavha, name: title, widget: string }
-      - { label: "Tavsif (SEO)", name: description, widget: text, required: false }
-      - { label: Matn, name: body, widget: markdown }
-
-  - name: pages_ru
-    label: "Sahifalar — Русский"
-    folder: src/content/pages/ru
-    create: true
-    slug: "{{slug}}"
-    extension: md
-    format: frontmatter
-    summary: "{{title}}"
-    fields:
-      - { label: Sarlavha, name: title, widget: string }
-      - { label: "Tavsif (SEO)", name: description, widget: text, required: false }
-      - { label: Matn, name: body, widget: markdown }
-
-  - name: pages_en
-    label: "Sahifalar — English"
-    folder: src/content/pages/en
-    create: true
-    slug: "{{slug}}"
-    extension: md
-    format: frontmatter
-    summary: "{{title}}"
-    fields:
-      - { label: Sarlavha, name: title, widget: string }
-      - { label: "Tavsif (SEO)", name: description, widget: text, required: false }
-      - { label: Matn, name: body, widget: markdown }
+  - name: deals_opps
+    label: Bitimlar va imkoniyatlar
+    files:
+      - name: deals
+        label: Bitimlar
+        file: src/data/deals.json
+        format: json
+        fields:
+          - label: Bitimlar
+            name: items
+            widget: list
+            fields:
+              - { label: Summa, name: amount, widget: string, hint: "Masalan: $100 mln" }
+              - { label: Sarlavha, name: title, widget: string }
+              - { label: Sana, name: date, widget: string, hint: "Masalan: 12-dekabr" }
+              - { label: Havola, name: url, widget: string, required: false }
+      - name: opps
+        label: Imkoniyatlar
+        file: src/data/opportunities.json
+        format: json
+        fields:
+          - label: Imkoniyatlar
+            name: items
+            widget: list
+            fields:
+              - { label: Turi, name: type, widget: select, options: [Grant, Stipendiya, Akseleratsiya, Tanlov] }
+              - { label: Sarlavha, name: title, widget: string }
+              - { label: Muddat, name: deadline, widget: string, required: false }
+              - { label: Havola, name: url, widget: string, required: false }
 
   - name: settings
     label: Sozlamalar
@@ -344,7 +194,7 @@ collections:
             fields:
               - { label: Nomi, name: label, widget: string }
               - { label: Havola, name: url, widget: string }
-              - { label: Til, name: lang, widget: select, options: [uz, cyrl, ru, en], required: false, hint: "Maqola oxiridagi Telegram tugmasi shu til sahifasida shu kanalga olib boradi" }
+              - { label: Til, name: lang, widget: select, options: [uz, cyrl, ru, en], required: false }
           - label: Reklama
             name: ads
             widget: list
