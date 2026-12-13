@@ -197,10 +197,14 @@ const bOn = B.active !== false && !!B.src;
   function tk(){var d=new Date(Date.now()+18e6),e=document.getElementById('tdt');
     if(e)e.textContent='Toşkent · '+d.getUTCDate()+'-'+M[d.getUTCMonth()]+' · '+p(d.getUTCHours())+':'+p(d.getUTCMinutes())}
   tk();setInterval(tk,30000);
-  fetch('/api/rates').then(function(x){return x.json()}).then(function(d){
-    var u=d.rates.find(function(x){return x.ccy==='USD'}),e=document.getElementById('tr');
-    if(!u||!e)return;
-    e.innerHTML='USD <b>'+u.rate.toLocaleString('ru-RU',{maximumFractionDigits:2})+'</b> <span class="'+(u.diff>=0?'uup':'udn')+'">'+(u.diff>=0?'▲':'▼')+' '+Math.abs(u.diff)+'</span>';
+    fetch('/api/rates').then(function(x){return x.json()}).then(function(d){
+    var e=document.getElementById('tr');if(!e)return;
+    var w=['USD','EUR','RUB','CNY','KZT','GBP','TRY'],h='';
+    w.forEach(function(c){
+      var u=d.rates.find(function(x){return x.ccy===c});if(!u)return;
+      h+='<span class="uri">'+c+' <b>'+u.rate.toLocaleString('ru-RU',{maximumFractionDigits:2})+'</b> <span class="'+(u.diff>=0?'uup':'udn')+'">'+(u.diff>=0?'▲':'▼')+' '+Math.abs(u.diff)+'</span></span>';
+    });
+    e.innerHTML=h;
   }).catch(function(){});
 
   var th=document.getElementById('th'),th2=document.getElementById('th2');
