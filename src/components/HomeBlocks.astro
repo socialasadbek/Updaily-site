@@ -78,8 +78,15 @@ const evDate = (e: any) => `${e.data.date.getUTCDate()} ${months[locale][e.data.
   </>
 )}
 
-<div class="uend"><img src="/logo.png" alt="Updaily" width="120" height="30" /><div>Siz hammasini kördingiz</div></div>
-
+<div class="uend">
+  <img src="/logo.png" alt="Updaily" width="120" height="30" />
+  <h3>Hammasi şu. Qolganini ertaga aytamiz.</h3>
+  <p>Eng muhim xabarlarni har tong Telegramda oling.</p>
+  <div class="uend-b">
+    <a class="uend-a" href="https://t.me/UpDaily_uz" target="_blank" rel="noopener">Telegramga obuna böliş</a>
+    <button class="uend-t" type="button" onclick="window.scrollTo({top:0,behavior:'smooth'})">↑ Yuqoriga</button>
+  </div>
+</div>
 <script is:inline>
 (function(){fetch('/api/rates').then(function(r){return r.json()}).then(function(d){
   var f=function(n){return n.toLocaleString('ru-RU',{minimumFractionDigits:2,maximumFractionDigits:2})};
