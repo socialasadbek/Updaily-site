@@ -75,3 +75,8 @@ body{background:var(--ubg)!important;color:var(--utx)!important;font-family:syst
 .ufoot .flinks{display:flex;flex-wrap:wrap;justify-content:center;gap:6px 18px;margin-bottom:14px;font-weight:600;font-size:14px}
 .ufoot p{margin:6px 0;opacity:.85;font-size:14px}
 @media(min-width:900px){.ugrid{grid-template-columns:1.4fr 1fr}.ulay{grid-template-columns:minmax(0,1fr) 320px}.uside{position:sticky;top:90px;align-self:start}.uev a{flex-basis:300px}}
+.uticker{overflow:hidden;white-space:nowrap;background:#e31e30;color:#fff;border-radius:14px;padding:10px 0;margin:16px 0}
+.uticker-track{display:inline-flex;gap:48px;padding-left:100%;animation:uticker 130s linear infinite}
+.uticker-track a{color:#fff;text-decoration:none;font-weight:600}
+.uticker:hover .uticker-track{animation-play-state:paused}
+@keyframes uticker{from{transform:translateX(0)}to{transform:translateX(-100%)}}
