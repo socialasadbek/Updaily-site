@@ -2,12 +2,21 @@
 import '../styles/global.css';
 import '../styles/updaily.css';
 import Icon from '../components/Icon.astro';
+import Ic from '../components/Ic.astro';
 import { settings } from '../lib/content';
-import { locales, hreflang, categories, localePath, t, type Locale } from '../i18n/config';
+import { locales, hreflang, langName, categories, localePath, t, type Locale } from '../i18n/config';
 import menu from '../data/menu.json';
 import banner from '../data/banner.json';
 
+// OneSignal App ID ni shu yerga qo'ying (OneSignal -> Settings -> Keys & IDs)
+const ONESIGNAL_APP_ID = 'PASTE_ONESIGNAL_APP_ID';
+const pushOn = !ONESIGNAL_APP_ID.startsWith('PASTE');
+
 const menuItems = menu.items.filter((i) => (categories as readonly string[]).includes(i.slug));
+const catIc: Record<string, [string, string]> = {
+  news: ['nw', '#e31e30'], articles: ['pn', '#7c3aed'], startups: ['tr', '#12a150'], business: ['br', '#f59e0b'],
+  investments: ['cu', '#0ea5e9'], technology: ['cp', '#6366f1'], research: ['ba', '#ec4899'], interviews: ['us', '#0d9488'],
+};
 
 const { locale, title, description = '', path, alts = {}, image, type = 'website', jsonLd, cat } = Astro.props as {
   locale: Locale; title: string; description?: string; path: string;
@@ -19,6 +28,7 @@ const full = title.includes('Updaily') ? title : `${title} | Updaily`;
 const S = settings as any;
 const c = S.contact;
 const L = (p = '/') => localePath(locale, p);
+const tgUrl = S.socials.find((s: any) => s.type === 'telegram')?.url ?? 'https://t.me/UpDaily_uz';
 const ld = [
   { '@context': 'https://schema.org', '@type': 'NewsMediaOrganization', name: 'Updaily', url: site.toString(), logo: abs('/logo.png'),
     sameAs: S.socials.map((s: any) => s.url),
@@ -28,7 +38,7 @@ const ld = [
 const names: Record<string, string> = { telegram: 'Telegram', facebook: 'Facebook', instagram: 'Instagram', youtube: 'YouTube', linkedin: 'LinkedIn', x: 'X' };
 const info = [{ l: t(locale, 'advertising'), h: L('/advertising') }, { l: t(locale, 'contact'), h: L('/contact') }, { l: t(locale, 'about'), h: L('/about') }];
 const legal = [{ l: t(locale, 'policy'), h: L('/editorial-policy') }, { l: t(locale, 'privacy'), h: L('/privacy') }, { l: t(locale, 'terms'), h: L('/terms') }];
-const year = new Date().getFullYear();
+const year = 2025;
 ---
 <!doctype html>
 <html lang={hreflang[locale]}>
@@ -36,7 +46,7 @@ const year = new Date().getFullYear();
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
   <script is:inline>
-    (function(){try{var t=localStorage.getItem('theme');if(!t)t=matchMedia('(prefers-color-scheme:dark)').matches?'dark':'light';document.documentElement.dataset.theme=t}catch(e){}})();
+    (function(){try{var t=localStorage.getItem('theme');if(!t)t=matchMedia('(prefers-color-scheme:dark)').matches?'dark':'light';document.documentElement.dataset.theme=t;var z=localStorage.getItem('zoom');if(z)document.documentElement.style.setProperty('--z',z)}catch(e){}})();
   </script>
   <title>{full}</title>
   <meta name="description" content={description} />
@@ -52,6 +62,25 @@ const year = new Date().getFullYear();
   <meta name="twitter:card" content="summary_large_image" />
   <link rel="icon" href="/favicon.png" />
   <script type="application/ld+json" set:html={JSON.stringify(ld)} />
+  {pushOn && <script is:inline src="https://cdn.onesignal.com/sdks/web/v16/OneSignalSDK.page.js" defer></script>}
+  {pushOn && (
+    <script define:vars={{ appId: ONESIGNAL_APP_ID }}>
+      window.OneSignalDeferred = window.OneSignalDeferred || [];
+      OneSignalDeferred.push(async function (OS) {
+        await OS.init({ appId: appId, serviceWorkerPath: 'OneSignalSDKWorker.js', notifyButton: { enable: false } });
+        var t = document.getElementById('pushTgl');
+        if (!t) return;
+        var sync = function () { t.classList.toggle('on', !!OS.User.PushSubscription.optedIn); };
+        sync();
+        OS.User.PushSubscription.addEventListener('change', sync);
+        t.addEventListener('click', async function () {
+          if (OS.User.PushSubscription.optedIn) { await OS.User.PushSubscription.optOut(); }
+          else { await OS.Notifications.requestPermission(); await OS.User.PushSubscription.optIn(); }
+          sync();
+        });
+      });
+    </script>
+  )}
 </head>
 <body>
   <div class="ustrip">
@@ -66,69 +95,80 @@ const year = new Date().getFullYear();
         ? <a href={banner.link} target="_blank" rel="noopener"><img src={banner.src} alt={banner.alt || 'Reklama'} /></a>
         : <img src={banner.src} alt={banner.alt || 'Reklama'} />}
   </div>
-  <input type="checkbox" id="m" />
-  <aside class="drawer">
-    <div class="dr-head">
-      <span class="dr-title">Sozlamalar</span>
-      <label class="dr-close" for="m" aria-label="Yopish">✕</label>
+
+  <aside id="dm" class="dm" aria-hidden="true">
+    <div class="dm-h"><h2>Menyu</h2><button id="dmx" class="dm-x" type="button" aria-label="Yopish">✕</button></div>
+    <button id="dsb" class="dm-s" type="button"><Ic k="s" /><span>Maqola, mavzu yoki teg qidiring…</span></button>
+    <div class="dm-q">
+      <a href={L('/rates')}><span class="dm-i" style="background:#12a1501f;color:#12a150"><Ic k="cu" /></span>Valyuta</a>
+      <a href={L('/events')}><span class="dm-i" style="background:#0ea5e91f;color:#0ea5e9"><Ic k="ca" /></span>Tadbirlar</a>
+      <a href={tgUrl} target="_blank" rel="noopener"><span class="dm-i" style="background:#229ed91f;color:#229ed9"><Ic k="tg" /></span>Telegram</a>
     </div>
-    <div class="dr-card">
-      <a class="dr-row" href={L('/c/news')}>
-        <span class="dr-ic">🌐</span>
-        <span class="dr-txt">{t(locale, 'news')}</span>
+    <div class="dm-c">
+      {menuItems.map((item) => {
+        const [ik, col] = catIc[item.slug] ?? ['nw', '#e31e30'];
+        return (
+          <a class="dm-r" href={L(`/c/${item.slug}`)}>
+            <span class="dm-i" style={`background:${col}1f;color:${col}`}><Ic k={ik} /></span>
+            <span class="dm-l">{item.title[locale] || t(locale, item.slug)}</span>
+            <Ic k="ch" />
+          </a>
+        );
+      })}
+      <a class="dm-r" href={L('/advertising')}>
+        <span class="dm-i" style="background:#d977061f;color:#d97706"><Ic k="ad" /></span>
+        <span class="dm-l">Reklama</span><Ic k="ch" />
       </a>
-      <a class="dr-row" href={L('/c/articles')}>
-        <span class="dr-ic">📰</span>
-        <span class="dr-txt">{t(locale, 'articles')}</span>
-      </a>
-      <a class="dr-row" href={L('/rates')}>
-        <span class="dr-ic">💱</span>
-        <span class="dr-txt">{t(locale, 'rates')}</span>
-      </a>
-      <a class="dr-row" href={L('/events')}>
-        <span class="dr-ic">📅</span>
-        <span class="dr-txt">{t(locale, 'events')}</span>
-      </a>
-      <div class="dr-row dr-static">
-        <span class="dr-ic">🌙</span>
-        <span class="dr-txt">{t(locale, 'theme')}</span>
-        <label class="dr-switch">
-          <input type="checkbox" id="th2" />
-          <span class="dr-slider"></span>
-        </label>
+    </div>
+    <div class="dm-t">Updaily loyihalari</div>
+    <div class="dm-p">
+      <a href={L('/advertising')}><span class="dm-i" style="background:#d977061f;color:#d97706"><Ic k="ad" /></span><b>Reklama</b><small>Brendlar uçun imkoniyatlar</small></a>
+      <a href={L('/about')}><span class="dm-i" style="background:#0ea5e91f;color:#0ea5e9"><Ic k="us" /></span><b>Jamoamiz</b><small>Updaily tahririyati va mualliflar</small></a>
+      <a href={tgUrl} target="_blank" rel="noopener"><span class="dm-i" style="background:#229ed91f;color:#229ed9"><Ic k="tg" /></span><b>Updaily Daily</b><small>Har tong eng muhim xabarlar</small></a>
+      <a href={`mailto:${c.email}`}><span class="dm-i" style="background:#7c3aed1f;color:#7c3aed"><Ic k="pn" /></span><b>Tahririyatga yoziş</b><small>Xabar, taklif yoki xato haqida</small></a>
+    </div>
+    <div class="dm-t">Sozlamalar</div>
+    <div class="dm-c">
+      <div class="dm-r">
+        <span class="dm-i" style="background:#2563eb1f;color:#2563eb"><Ic k="m" /></span>
+        <span class="dm-l">Tungi rejim</span>
+        <button id="th2" class="dm-tg" type="button" aria-label="Tungi rejim"></button>
+      </div>
+      {pushOn && (
+        <div class="dm-r">
+          <span class="dm-i" style="background:#f59e0b1f;color:#f59e0b"><Ic k="bl" /></span>
+          <span class="dm-l">Bildirishnomalar</span>
+          <button id="pushTgl" class="dm-tg" type="button" aria-label="Bildirishnomalar"></button>
+        </div>
+      )}
+      <div class="dm-r">
+        <Ic k="tx" /><span class="dm-l">Matn ölçami</span>
+        <div class="dm-seg" id="zseg"><button type="button" data-z="0.92">S</button><button type="button" data-z="1" class="on">M</button><button type="button" data-z="1.12">L</button></div>
+      </div>
+      <div class="dm-r">
+        <Ic k="gl" /><span class="dm-l">Interfeys tili</span>
+        <div class="dm-seg">{locales.map((l) => <button type="button" class="on">{l === 'uz' ? 'Özbekça' : langName[l]}</button>)}</div>
       </div>
     </div>
-    <div class="dr-card">
-      <a class="dr-row" href="#social">
-        <span class="dr-txt">{t(locale, 'follow')}</span>
-        <span class="dr-arr">›</span>
-      </a>
-      <a class="dr-row" href={L('/advertising')}>
-        <span class="dr-ic">📢</span>
-        <span class="dr-txt">{t(locale, 'advertising')}</span>
-        <span class="dr-arr">›</span>
-      </a>
-      <a class="dr-row" href={L('/about')}>
-        <span class="dr-ic">ℹ️</span>
-        <span class="dr-txt">{t(locale, 'about')}</span>
-        <span class="dr-arr">›</span>
-      </a>
-      <a class="dr-row" href={L('/contact')}>
-        <span class="dr-ic">👥</span>
-        <span class="dr-txt">{t(locale, 'contact')}</span>
-        <span class="dr-arr">›</span>
-      </a>
+    <div class="dm-so">
+      {S.socials.map((s: any) => (
+        <a href={s.url} target="_blank" rel="noopener" aria-label={names[s.type] ?? s.type}><Icon name={s.type} /></a>
+      ))}
     </div>
-    <div class="dr-card" id="social">
-      <div class="dr-social">
-        {S.socials.map((s: any) => (
-          <a href={s.url} target="_blank" rel="noopener" aria-label={names[s.type] ?? s.type}><Icon name={s.type} /></a>
-        ))}
+    <div class="dm-f">
+      <div class="dm-fl">
+        <a class="dm-logo" href={L()}><img src="/logo.png" alt="Updaily" width="110" height="28" /></a>
+        <a href={L('/about')}>Jamoamiz</a>
+        <a href={L('/contact')}>Aloqa</a>
       </div>
+      <small>
+        {legal.map((i, n) => <><a href={i.h}>{i.l}</a>{n < legal.length - 1 && ' · '}</>)}
+        <br />© {year} Updaily.uz
+      </small>
     </div>
-    <div class="small">{legal.map((i) => <a href={i.h}>{i.l}</a>)}</div>
   </aside>
-  <label class="scrim" for="m"></label>
+  <div id="dmscr" class="dm-scr" hidden></div>
+
   <div class="uhead" role="banner">
     <div class="uw uhd">
       <a class="ulogo" href={L()} aria-label="Updaily"><img src="/logo.png" alt="Updaily" width="120" height="30" /></a>
@@ -139,9 +179,9 @@ const year = new Date().getFullYear();
         <button class="uic" id="th" type="button" aria-label={t(locale, 'theme')}>
           <svg viewBox="0 0 24 24"><path d="M20 14.5A8 8 0 0 1 9.5 4 8 8 0 1 0 20 14.5z"/></svg>
         </button>
-        <label class="uic" for="m" aria-label="Menu">
+        <button class="uic" id="mbtn" type="button" aria-label="Menyu">
           <svg viewBox="0 0 24 24"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
-        </label>
+        </button>
       </div>
     </div>
     <nav class="uw unav">
@@ -185,21 +225,29 @@ const year = new Date().getFullYear();
     e.innerHTML='USD <b>'+u.rate.toLocaleString('ru-RU',{maximumFractionDigits:2})+'</b> <span class="'+(u.diff>=0?'uup':'udn')+'">'+(u.diff>=0?'▲':'▼')+' '+Math.abs(u.diff)+'</span>';
   }).catch(function(){});
 
-  var th=document.getElementById('th');
-  if(th)th.addEventListener('click',function(){
-    var n=r.dataset.theme==='dark'?'light':'dark';
-    r.dataset.theme=n;try{localStorage.setItem('theme',n)}catch(e){}
-    var t2=document.getElementById('th2');if(t2)t2.checked=n==='dark';
-  });
+  var th=document.getElementById('th'),th2=document.getElementById('th2');
+  function sync(){if(th2)th2.classList.toggle('on',r.dataset.theme==='dark')}
+  function setTheme(n){r.dataset.theme=n;try{localStorage.setItem('theme',n)}catch(e){}sync()}
+  sync();
+  if(th)th.addEventListener('click',function(){setTheme(r.dataset.theme==='dark'?'light':'dark')});
+  if(th2)th2.addEventListener('click',function(){setTheme(r.dataset.theme==='dark'?'light':'dark')});
 
-  var th2=document.getElementById('th2');
-  if(th2){
-    th2.checked=r.dataset.theme==='dark';
-    th2.addEventListener('change',function(){
-      var n=th2.checked?'dark':'light';
-      r.dataset.theme=n;try{localStorage.setItem('theme',n)}catch(e){}
-    });
-  }
+  var dm=document.getElementById('dm'),sc=document.getElementById('dmscr'),mb=document.getElementById('mbtn');
+  function dmo(o){dm.classList.toggle('open',o);sc.hidden=!o;dm.setAttribute('aria-hidden',o?'false':'true');r.style.overflow=o?'hidden':''}
+  if(mb)mb.addEventListener('click',function(){dmo(true)});
+  document.getElementById('dmx').addEventListener('click',function(){dmo(false)});
+  sc.addEventListener('click',function(){dmo(false)});
+  dm.addEventListener('click',function(e){if(e.target.closest('a'))dmo(false)});
+
+  var zs=document.querySelectorAll('#zseg button'),sz=null;
+  try{sz=localStorage.getItem('zoom')}catch(e){}
+  function markZ(v){zs.forEach(function(b){b.classList.toggle('on',b.dataset.z===v)})}
+  markZ(sz||'1');
+  zs.forEach(function(b){b.addEventListener('click',function(){
+    var v=b.dataset.z;r.style.setProperty('--z',v);
+    try{localStorage.setItem('zoom',v)}catch(e){}
+    markZ(v);
+  })});
 
   var now=Date.now();
   document.querySelectorAll('.ad').forEach(function(a){
@@ -238,6 +286,9 @@ const year = new Date().getFullYear();
       }
     });
   }
+
+  var dsb=document.getElementById('dsb');
+  if(dsb)dsb.addEventListener('click',function(){dmo(false);if(sb)sb.click()});
 })();
   </script>
 </body>
