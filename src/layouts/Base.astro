@@ -39,6 +39,8 @@ const names: Record<string, string> = { telegram: 'Telegram', facebook: 'Faceboo
 const info = [{ l: t(locale, 'advertising'), h: L('/advertising') }, { l: t(locale, 'contact'), h: L('/contact') }, { l: t(locale, 'about'), h: L('/about') }];
 const legal = [{ l: t(locale, 'policy'), h: L('/editorial-policy') }, { l: t(locale, 'privacy'), h: L('/privacy') }, { l: t(locale, 'terms'), h: L('/terms') }];
 const year = 2025;
+const B = banner as any;
+const bOn = B.active !== false && !!B.src;
 ---
 <!doctype html>
 <html lang={hreflang[locale]}>
