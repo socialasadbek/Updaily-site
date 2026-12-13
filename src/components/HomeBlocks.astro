@@ -27,7 +27,7 @@ const evDate = (e: any) => `${e.data.date.getUTCDate()} ${months[locale][e.data.
 <section class="ubrief">
   <span class="ub-k">Har tong</span>
   <h3>Updaily Brief</h3>
-  <p>Kun xulosasi, qahva sovimasdan öqiladi. Ortiqça şovqinsiz, faqat dolzarbi.</p>
+  <p>Ortiqça şovqinsiz, faqat dolzarb.</p>
   <div class="ub-c"><span>Startaplar</span><span>Pul va bozor</span><span>Texnologiya</span></div>
   <a class="ub-a" href="https://t.me/UpDaily_uz" target="_blank" rel="noopener">Telegramda öqiş →</a>
 </section>
@@ -46,28 +46,31 @@ const evDate = (e: any) => `${e.data.date.getUTCDate()} ${months[locale][e.data.
   </>
 )}
 
-{startups.length > 0 && (
-  <>
-    <h2 class="uh2">{t(locale, 'startups')} <a href={L('/c/startups')}>Barçasi →</a></h2>
-    {startups.map((a: any) => (
-      <a class="urow" href={articleUrl(a)}>
-        {a.data.cover && <img src={a.data.cover} alt={a.data.coverAlt ?? a.data.title} loading="lazy" />}
-        <div><b>{a.data.title}</b><div class="umu">{fmtDate(a.data.date)}</div></div>
-      </a>
-    ))}
-  </>
-)}
-
-{research.length > 0 && (
-  <>
-    <h2 class="uh2">Tahlillar <a href={L('/c/research')}>Barçasi →</a></h2>
-    {research.map((a: any) => (
-      <a class="urow" href={articleUrl(a)}>
-        {a.data.cover && <img src={a.data.cover} alt={a.data.coverAlt ?? a.data.title} loading="lazy" />}
-        <div><b>{a.data.title}</b><div class="umu">{fmtDate(a.data.date)}</div></div>
-      </a>
-    ))}
-  </>
+{(startups.length > 0 || research.length > 0) && (
+  <div class="u2">
+    {startups.length > 0 && (
+      <section>
+        <h2 class="uh2">{t(locale, 'startups')} <a href={L('/c/startups')}>Barçasi →</a></h2>
+        {startups.map((a: any) => (
+          <a class="urow" href={articleUrl(a)}>
+            {a.data.cover && <img src={a.data.cover} alt={a.data.coverAlt ?? a.data.title} loading="lazy" />}
+            <div><b>{a.data.title}</b><div class="umu">{fmtDate(a.data.date)}</div></div>
+          </a>
+        ))}
+      </section>
+    )}
+    {research.length > 0 && (
+      <section>
+        <h2 class="uh2">Tahlillar <a href={L('/c/research')}>Barçasi →</a></h2>
+        {research.map((a: any) => (
+          <a class="urow" href={articleUrl(a)}>
+            {a.data.cover && <img src={a.data.cover} alt={a.data.coverAlt ?? a.data.title} loading="lazy" />}
+            <div><b>{a.data.title}</b><div class="umu">{fmtDate(a.data.date)}</div></div>
+          </a>
+        ))}
+      </section>
+    )}
+  </div>
 )}
 
 {opps.items.length > 0 && (
@@ -90,6 +93,7 @@ const evDate = (e: any) => `${e.data.date.getUTCDate()} ${months[locale][e.data.
     <button class="uend-t" type="button" onclick="window.scrollTo({top:0,behavior:'smooth'})">↑ Yuqoriga</button>
   </div>
 </div>
+
 <script is:inline>
 (function(){fetch('/api/rates').then(function(r){return r.json()}).then(function(d){
   var f=function(n){return n.toLocaleString('ru-RU',{minimumFractionDigits:2,maximumFractionDigits:2})};
