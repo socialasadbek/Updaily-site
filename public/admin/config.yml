@@ -47,7 +47,9 @@ collections:
           - { label: "Fayl (rasm, GIF yoki video)", name: src, widget: file, hint: "Rasm: 1280x200 px atrofida. Video: MP4, ovozsiz." }
           - { label: "Havola (ixtiyoriy)", name: link, widget: string, required: false }
           - { label: "Qisqa tavsif", name: alt, widget: string, required: false }
-
+          - { label: "Faol (yoqilgan)", name: active, widget: boolean, default: true, hint: "O'chirilsa, banner umuman ko'rinmaydi" }
+          - { label: "Boshlanish sanasi", name: start, widget: datetime, picker_utc: true, required: false, hint: "Bo'sh qolsa, darhol boshlanadi" }
+          - { label: "Tugash sanasi", name: end, widget: datetime, picker_utc: true, required: false, hint: "Shu sanadan keyin banner o'zi yo'qoladi" }
   - name: articles_uz
     label: "Maqolalar — O'zbek (lotin)"
     folder: src/content/articles/uz
