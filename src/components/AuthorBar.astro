@@ -1,0 +1,11 @@
+---
+const { href, name, role, photo, count, right } = Astro.props as {
+  href: string; name: string; role?: string; photo?: string; count?: number; right?: string;
+};
+const ini = (name ?? 'U').split(' ').map((w: string) => w[0]).slice(0, 2).join('');
+---
+<a class="aubar" href={href}>
+  {photo ? <img src={photo} alt={name} width="46" height="46" /> : <span class="auav">{ini}</span>}
+  <span class="auin"><b>{name}</b><small>{role ?? 'Muallif'}{count ? ` · ${count} ta material` : ''}</small></span>
+  {right && <span class="aumin">{right}</span>}
+</a>
