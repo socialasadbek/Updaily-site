@@ -62,7 +62,13 @@ setInterval(loadRates, 60000);
   return (
     <Base locale={locale} title="Updaily — Startup & Business Media" description={t(locale, 'latest')} path={L()} alts={allLocales('/')}>
       <main class="uw">
-        <Ad slot="home-top" locale={locale} />
+        <div class="uticker">
+  <div class="uticker-track">
+    {[...mine.slice(0, 10), ...mine.slice(0, 10)].map((a) => (
+      <a href={articleUrl(a)}>{a.data.title}</a>
+    ))}
+  </div>
+</div>
         <div class="ugrid">
           {hero && (
             <a class="uhero" href={articleUrl(hero)}>
