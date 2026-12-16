@@ -2,7 +2,7 @@
 translationKey: 👨‍🎓 SI-agent inson o‘rniga diplom oldi
 title: 👨‍🎓 SI-agent inson örniga diplom oldi
 date: 2026-12-16T18:10:00Z
-updated: ''
+updated: 2026-12-16T18:13:00Z
 author: asadbek-botirov
 category: news
 cover: /uploads/44582.png
