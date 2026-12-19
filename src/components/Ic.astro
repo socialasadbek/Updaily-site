@@ -18,6 +18,7 @@ const P: Record<string, string> = {
   tx: '<path d="M5 6V4h14v2M12 4v16M9 20h6"/>',
   gl: '<circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3a14 14 0 0 1 0 18M12 3a14 14 0 0 0 0 18"/>',
   ch: '<path d="m9 6 6 6-6 6"/>',
+  vf: '<path d="M3 10l9-6 9 6M5 10v8M9 10v8M15 10v8M19 10v8M3 20h18"/>',
 };
 ---
 <svg class="di" viewBox="0 0 24 24" set:html={P[k] ?? ''} />
