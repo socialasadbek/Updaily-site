@@ -1,10 +1,10 @@
 ---
 translationKey: ''
 title: 'AloqaVentures: Özbekiston vençur bozorining yetakçi Venture fond.'
-date: 2026-12-18T18:47:00Z
-updated: 2026-12-18T18:52:00Z
+date: 2026-12-19T07:09:00Z
+updated: 2026-12-19T07:09:00Z
 author: asadbek-botirov
-category: articles
+category: venture
 cover: /uploads/44890.jpg
 video: ''
 coverAlt: ''
