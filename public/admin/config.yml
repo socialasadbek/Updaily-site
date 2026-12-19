@@ -25,7 +25,7 @@ collections:
             name: items
             widget: list
             fields:
-              - { label: Bo'lim slugi, name: slug, widget: string, hint: "Faqat mavjud: news, articles, startups, business, investments, technology, research, interviews" }
+              - { label: Bo'lim slugi, name: slug, widget: string, hint: "Faqat mavjud: news, articles, startups, business, investments, venture, technology, research, interviews" }
               - label: Nomi
                 name: title
                 widget: object
@@ -50,6 +50,7 @@ collections:
           - { label: "Faol (yoqilgan)", name: active, widget: boolean, default: true, hint: "O'chirilsa, banner umuman ko'rinmaydi" }
           - { label: "Boshlanish sanasi", name: start, widget: datetime, picker_utc: true, required: false, hint: "Bo'sh qolsa, darhol boshlanadi" }
           - { label: "Tugash sanasi", name: end, widget: datetime, picker_utc: true, required: false, hint: "Shu sanadan keyin banner o'zi yo'qoladi" }
+
   - name: articles_uz
     label: "Maqolalar — O'zbek (lotin)"
     folder: src/content/articles/uz
@@ -67,7 +68,7 @@ collections:
       - label: Bo'lim
         name: category
         widget: select
-        options: [news, articles, startups, business, investments, technology, research, interviews]
+        options: [news, articles, startups, business, investments, venture, technology, research, interviews]
       - { label: Muqova rasmi, name: cover, widget: image, required: false, hint: "16:9 format: 1280×720 px, JPG yoki WebP, 500 KB gacha." }
       - { label: "YouTube video (ixtiyoriy)", name: video, widget: string, required: false, hint: "YouTube havolasini qo'ying. Kiritilsa, muqova rasm o'rniga video chiqadi." }
       - { label: Rasm tavsifi (alt), name: coverAlt, widget: string, required: false }
