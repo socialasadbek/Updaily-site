@@ -8,7 +8,7 @@ export const hreflang: Record<Locale, string> = { uz: 'uz-Latn', cyrl: 'uz-Cyrl'
 export const langName: Record<Locale, string> = { uz: "O'zbek", cyrl: 'Ўзбек', ru: 'Русский', en: 'English' };
 export const langCode: Record<Locale, string> = { uz: 'UZ', cyrl: 'ЎЗ', ru: 'RU', en: 'EN' };
 
-export const categories = ['news', 'articles', 'startups', 'business', 'investments', 'technology', 'research', 'interviews'] as const;
+export const categories = ['news', 'articles', 'startups', 'business', 'investments', 'venture', 'technology', 'research', 'interviews'] as const;
 
 export const months: Record<Locale, string[]> = {
   uz: ['yan', 'fev', 'mar', 'apr', 'may', 'iyn', 'iyl', 'avg', 'sen', 'okt', 'noy', 'dek'],
@@ -19,7 +19,7 @@ export const months: Record<Locale, string[]> = {
 
 export const ui: Record<Locale, Record<string, string>> = {
   uz: {
-    news: 'Yangiliklar', articles: 'Maqolalar', startups: 'Startaplar', business: 'Biznes', investments: 'Investitsiyalar',
+    news: 'Yangiliklar', articles: 'Maqolalar', startups: 'Startaplar', business: 'Biznes', investments: 'Investitsiyalar', venture: 'Venture fondlar',
     technology: 'Texnologiya', research: 'Tadqiqotlar', interviews: 'Intervyular',
     latest: 'Sönggi yangiliklar', search: 'Qidiriş', summary: 'Qisqacha', sources: 'Manbalar',
     author: 'Maqola muallifi', tags: 'Teglar', share: 'Döstlaringiz bilan ulaşing', follow: "Updaily'ga obuna böling", shareBtn: 'Ulaşiş',
@@ -31,7 +31,7 @@ export const ui: Record<Locale, Record<string, string>> = {
     lang: 'Til', theme: 'Tungi rejim', team: 'Jamoa', rateNote: 'Markaziy bank kursi', articlesBy: 'Muallif maqolalari', expertise: 'Yönalişlar', where: 'Manzil', openMap: 'Xaritada ochiş', register: 'Batafsil va röyxatdan ötiş',
   },
   cyrl: {
-    news: 'Янгиликлар', articles: 'Мақолалар', startups: 'Стартаплар', business: 'Бизнес', investments: 'Инвестициялар',
+    news: 'Янгиликлар', articles: 'Мақолалар', startups: 'Стартаплар', business: 'Бизнес', investments: 'Инвестициялар', venture: 'Венчур фондлар',
     technology: 'Технология', research: 'Тадқиқотлар', interviews: 'Интервьюлар',
     latest: 'Сўнгги янгиликлар', search: 'Қидириш', summary: 'Қисқача', sources: 'Манбалар',
     author: 'Мақола муаллифи', tags: 'Теглар', share: 'Дўстларингиз билан улашинг', follow: 'Updaily саҳифаларига обуна бўлинг', shareBtn: 'Улашиш',
@@ -43,7 +43,7 @@ export const ui: Record<Locale, Record<string, string>> = {
     lang: 'Тил', theme: 'Тунги режим', team: 'Жамоа', rateNote: 'Марказий банк курси', articlesBy: 'Муаллиф мақолалари', expertise: 'Йўналишлар', where: 'Манзил', openMap: 'Харитада очиш', register: 'Батафсил ва рўйхатдан ўтиш',
   },
   ru: {
-    news: 'Новости', articles: 'Статьи', startups: 'Стартапы', business: 'Бизнес', investments: 'Инвестиции',
+    news: 'Новости', articles: 'Статьи', startups: 'Стартапы', business: 'Бизнес', investments: 'Инвестиции', venture: 'Венчурные фонды',
     technology: 'Технологии', research: 'Исследования', interviews: 'Интервью',
     latest: 'Последние новости', search: 'Поиск', summary: 'Коротко', sources: 'Источники',
     author: 'Автор статьи', tags: 'Теги', share: 'Поделитесь с друзьями', follow: 'Подписывайтесь на Updaily', shareBtn: 'Поделиться',
@@ -55,7 +55,7 @@ export const ui: Record<Locale, Record<string, string>> = {
     lang: 'Язык', theme: 'Тёмная тема', team: 'Команда', rateNote: 'Курс Центрального банка', articlesBy: 'Статьи автора', expertise: 'Направления', where: 'Место', openMap: 'Открыть на карте', register: 'Подробнее и регистрация',
   },
   en: {
-    news: 'News', articles: 'Articles', startups: 'Startups', business: 'Business', investments: 'Investments',
+    news: 'News', articles: 'Articles', startups: 'Startups', business: 'Business', investments: 'Investments', venture: 'Venture funds',
     technology: 'Technology', research: 'Research', interviews: 'Interviews',
     latest: 'Latest news', search: 'Search', summary: 'In brief', sources: 'Sources',
     author: 'Author', tags: 'Tags', share: 'Share with friends', follow: 'Follow Updaily', shareBtn: 'Share',
