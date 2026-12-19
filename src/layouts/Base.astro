@@ -11,7 +11,7 @@ import banner from '../data/banner.json';
 const menuItems = menu.items.filter((i) => (categories as readonly string[]).includes(i.slug));
 const catIc: Record<string, [string, string]> = {
   news: ['nw', '#e31e30'], articles: ['pn', '#7c3aed'], startups: ['tr', '#12a150'], business: ['br', '#f59e0b'],
-  investments: ['cu', '#0ea5e9'], technology: ['cp', '#6366f1'], research: ['ba', '#ec4899'], interviews: ['us', '#0d9488'],
+  investments: ['cu', '#0ea5e9'], venture: ['vf', '#8b5cf6'], technology: ['cp', '#6366f1'], research: ['ba', '#ec4899'], interviews: ['us', '#0d9488'],
 };
 
 const { locale, title, description = '', path, alts = {}, image, type = 'website', jsonLd, cat } = Astro.props as {
