@@ -1,0 +1,27 @@
+name: Qisqa raqam
+on:
+  push:
+    branches: [main]
+    paths: ['src/content/articles/uz/**']
+  workflow_dispatch:
+concurrency:
+  group: short
+permissions:
+  contents: write
+jobs:
+  num:
+    if: github.actor != 'github-actions[bot]'
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+      - run: node .github/assign-short.mjs
+      - run: |
+          if [ -n "$(git status --porcelain)" ]; then
+            git config user.name "github-actions[bot]"
+            git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+            git add -A
+            git commit -m "Qisqa raqam berildi"
+            git push
+          fi
