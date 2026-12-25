@@ -8,6 +8,7 @@ import EventItem from '../components/EventItem.astro';
 import Icon from '../components/Icon.astro';
 import HomeBlocks from '../components/HomeBlocks.astro';
 import AuthorBar from '../components/AuthorBar.astro';
+import { shortNum } from '../lib/short';
 import { locales, defaultLocale, categories, localePath, months, t, type Locale } from '../i18n/config';
 import { allArticles, byLocale, slugOf, alternates, readMin, fmtDate, articleUrl, eventsFor, getPage, PAGE_SLUGS, settings } from '../lib/content';
 
@@ -28,6 +29,12 @@ export async function getStaticPaths() {
     for (const a of authors) out.push({ params: { slug: j(`author/${a.id}`) }, props: { type: 'author', locale: l, authorId: a.id } });
     for (const e of events) if (e.data.lang === 'all' || e.data.lang === l) out.push({ params: { slug: j(`events/${e.id}`) }, props: { type: 'event', locale: l, eventId: e.id } });
     for (const a of byLocale(all, l)) out.push({ params: { slug: j(`a/${slugOf(a)}`) }, props: { type: 'article', locale: l, id: a.id } });
+    if (l === defaultLocale) {
+      for (const a of byLocale(all, l)) {
+        const n = shortNum(a);
+        if (n) out.push({ params: { slug: `uz/${n}` }, props: { type: 'short', locale: l, id: a.id } });
+      }
+    }
   }
   return out;
 }
@@ -243,6 +250,8 @@ setInterval(loadRates, 60000);
   const author = authors.find((x) => x.id === d.author);
   const authorCount = author ? mine.filter((x) => x.data.author === author.id).length : 0;
   const url = `${site}${articleUrl(a)}`;
+  const num = shortNum(a);
+  const shortUrl = num ? `${site}/uz/${num}` : url;
   const desc = d.seoDescription ?? d.summary ?? (a.body ?? '').replace(/\s+/g, ' ').slice(0, 160);
   const yt = d.video?.match(/(?:youtube\.com\/(?:watch\?v=|embed\/|shorts\/)|youtu\.be\/)([\w-]{11})/)?.[1];
   const ld = {
@@ -278,7 +287,10 @@ setInterval(loadRates, 60000);
             ) : d.cover && (
               <img class="cover" src={d.cover} alt={d.coverAlt ?? d.title} width="1280" height="720" fetchpriority="high" />
             )}
-            <Share url={url} title={d.title} locale={locale} />
+            <Share url={shortUrl} title={d.title} locale={locale} />
+            {num && (
+              <button class="ushort" type="button" data-copy={shortUrl}>🔗 {shortUrl.replace('https://', '')} · nusxalaş</button>
+            )}
             {author && (
               <AuthorBar
                 href={L(`/author/${author.id}`)}
@@ -344,6 +356,34 @@ setInterval(loadRates, 60000);
         </div>
         <HomeBlocks locale={locale} mine={mine} up={up} />
       </div>
+      <script is:inline>document.querySelectorAll('[data-copy]').forEach(function(b){b.onclick=function(){navigator.clipboard.writeText(b.dataset.copy);b.textContent='Nusxalandi ✓'}})</script>
     </Base>
+  );
+})()}
+
+{type === 'short' && (() => {
+  const a = all.find((x) => x.id === id)!;
+  const target = articleUrl(a);
+  const full = `${site}${target}`;
+  const d = a.data;
+  return (
+    <html lang="uz">
+      <head>
+        <meta charset="utf-8" />
+        <title>{d.title}</title>
+        <link rel="canonical" href={full} />
+        <meta http-equiv="refresh" content={`0;url=${target}`} />
+        <meta property="og:type" content="article" />
+        <meta property="og:title" content={d.title} />
+        <meta property="og:description" content={d.summary ?? d.title} />
+        <meta property="og:url" content={full} />
+        {d.cover && <meta property="og:image" content={`${site}${d.cover}`} />}
+        <meta name="twitter:card" content="summary_large_image" />
+      </head>
+      <body>
+        <a href={target}>{d.title}</a>
+        <script define:vars={{ target }}>location.replace(target)</script>
+      </body>
+    </html>
   );
 })()}
