@@ -186,3 +186,6 @@ img,video,iframe{max-width:100%}
   .uhero img,.uhero .uph{aspect-ratio:auto;flex:1 1 0;min-height:260px;height:auto}
 }
 @media(prefers-reduced-motion:reduce){.uhero img,.uhero .utag::before{animation:none}}
+.ulist a>div{flex:1;min-width:0}
+.ulthumb{width:96px;height:64px;object-fit:cover;border-radius:12px;flex:none;align-self:center}
+@media(min-width:900px){.ulthumb{width:112px;height:72px}}
