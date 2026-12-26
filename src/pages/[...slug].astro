@@ -82,10 +82,11 @@ setInterval(loadRates, 60000);
           <div>
             <h2 class="uh2" style="margin-top:0">{t(locale, 'latest')} <a href={L('/c/news')}>Barçasi →</a></h2>
             <div class="ulist">
-              {mine.slice(0, 7).map((a, i) => (
+                            {mine.slice(0, 7).map((a, i) => (
                 <a href={articleUrl(a)}>
                   <em>{i + 1}</em>
                   <div><b>{a.data.title}</b><small class="umu">{t(locale, a.data.category)} · {fmtDate(a.data.date)}</small></div>
+                  {a.data.cover && <img class="ulthumb" src={a.data.cover} alt={a.data.coverAlt ?? a.data.title} width="96" height="64" loading="lazy" />}
                 </a>
               ))}
             </div>
