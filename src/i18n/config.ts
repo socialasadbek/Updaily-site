@@ -8,7 +8,7 @@ export const hreflang: Record<Locale, string> = { uz: 'uz-Latn', cyrl: 'uz-Cyrl'
 export const langName: Record<Locale, string> = { uz: "O'zbek", cyrl: 'Ўзбек', ru: 'Русский', en: 'English' };
 export const langCode: Record<Locale, string> = { uz: 'UZ', cyrl: 'ЎЗ', ru: 'RU', en: 'EN' };
 
-export const categories = ['news', 'articles', 'startups', 'business', 'investments', 'venture', 'technology', 'research', 'interviews'] as const;
+export const categories = ['news', 'articles', 'startups', 'business', 'investments', 'technology', 'research', 'interviews'] as const;
 
 export const months: Record<Locale, string[]> = {
   uz: ['yan', 'fev', 'mar', 'apr', 'may', 'iyn', 'iyl', 'avg', 'sen', 'okt', 'noy', 'dek'],
@@ -19,8 +19,8 @@ export const months: Record<Locale, string[]> = {
 
 export const ui: Record<Locale, Record<string, string>> = {
   uz: {
-    news: 'Yangiliklar', articles: 'Maqolalar', startups: 'Startaplar', business: 'Biznes', investments: 'Investitsiyalar', venture: 'Venture fondlar',
-    technology: 'Texnologiya', research: 'Tadqiqotlar', interviews: 'Intervyular',
+    news: 'Yangiliklar', articles: 'Maqolalar', startups: 'Startaplar', business: 'Biznes', investments: 'Investitsiyalar',
+    technology: 'Venture fondlar', research: 'Tadqiqotlar', interviews: 'Intervyular',
     latest: 'Sönggi yangiliklar', search: 'Qidiriş', summary: 'Qisqacha', sources: 'Manbalar',
     author: 'Maqola muallifi', tags: 'Teglar', share: 'Döstlaringiz bilan ulaşing', follow: "Updaily'ga obuna böling", shareBtn: 'Ulaşiş',
     ad: 'Reklama', sponsored: 'Homiylik materiali', minRead: 'daqiqa öqiş', updated: 'Yangilandi',
