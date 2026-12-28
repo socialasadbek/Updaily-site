@@ -1,8 +1,8 @@
 ---
 translationKey: ''
 title: 'Asadbek Botirov: Muvaffaqiyatsizlikdan Marketing sohasigacha'
-date: 2026-12-28T18:28:00Z
-updated: 2026-12-28T18:28:00Z
+date: 2026-12-28T18:38:00Z
+updated: 2026-12-28T18:38:00Z
 author: ibrohimjon-moydinov
 category: research
 cover: /uploads/21180.png
@@ -18,6 +18,8 @@ sources:
     url: https://www.linkedin.com/in/asadbekbotirov
   - title: Instagram
     url: https://www.instagram.com/asadbekmarketing
+  - title: Sayt
+    url: https://www.botirovasadbek.uz/
 featured: false
 sponsored: false
 published: true
@@ -39,7 +41,7 @@ seoDescription: Asadbek Botirov- Updaily asoschisi va bosh muharriri. Marketing 
 
 &#10;Ta'lim va professional rivojlaniş&#10;
 
-&#10;Asadbek Botirov Toşkent şahrida Digital University da- Raqamli biznes boşqaruvi yönalişida tahsil oladi.&#10;
+&#10;[Asadbek Botirov](https://www.botirovasadbek.uz/) Toşkent şahrida Digital University da- Raqamli biznes boşqaruvi yönalişida tahsil oladi.&#10;
 
 &#10;Mazkur yönaliş uning biznes jarayonlari, raqamli iqtisodiyot, innovatsiyalar va zamonaviy boşqaruvga bölgan qiziqişini yanada rivojlantirişga xizmat qilmoqda.&#10;
 
@@ -47,7 +49,7 @@ seoDescription: Asadbek Botirov- Updaily asoschisi va bosh muharriri. Marketing 
 
 &#10;Startup ekotizimi va yangi taşabbuslar&#10;
 
-&#10;Asadbekning qiziqişlari marketing bilan çeklanib qolmaydi. U Özbekiston startup ekotizimi, yoşlar tadbirkorligi va innovatsion loyihalar rivojiga ham qiziqiş bildiradi.&#10;
+&#10;[Asadbekning](https://www.botirovasadbek.uz/) qiziqişlari marketing bilan çeklanib qolmaydi. U Özbekiston startup ekotizimi, yoşlar tadbirkorligi va innovatsion loyihalar rivojiga ham qiziqiş bildiradi.&#10;
 
 &#10;Uning taşabbuslaridan biri - Ustoz Abroad loyihasi bölgan. Loyiha xorijda tahsil olayotgan özbekistonlik yoşlarning tajribasini mamlakatdagi boşqa yoşlar bilan boğlaş, mentorlik orqali bilim va tajriba almaşiş imkoniyatini yaratişga qaratilgan edi.&#10;
 
@@ -71,4 +73,8 @@ seoDescription: Asadbek Botirov- Updaily asoschisi va bosh muharriri. Marketing 
 
 &#10;Raqamli biznes va texnologiyalar tez özgarayotgan bir davrda Asadbek Botirov öz bilim va tajribasini muntazam rivojlantirişga intilmoqda.&#10;
 
-&#10;Uning professional qiziqişlari media, marketing, raqamli biznes va startup yönalişlari kesişmasida şakllanmoqda.&#10;&#10;Updaily'ni rivojlantiriş, yangi loyihalar ustida işlaş, professional tajriba orttiriş va Özbekistondagi raqamli biznes muhitiga öz hissasini qöşiş uning istiqboldagi maqsadlari qatoriga kiradi.&#10;&#10;Asadbek Botirovning faoliyati hali şakllaniş jarayonida. Biroq turli yönalişlarda orttirilayotgan tajriba va yangi taşabbuslarga bölgan qiziqiş uning kelgusi professional yölini belgilab bermoqda.
+&#10;Uning professional qiziqişlari media, marketing, raqamli biznes va startup yönalişlari kesişmasida şakllanmoqda.&#10;
+
+&#10;Updaily'ni rivojlantiriş, yangi loyihalar ustida işlaş, professional tajriba orttiriş va Özbekistondagi raqamli biznes muhitiga öz hissasini qöşiş uning istiqboldagi maqsadlari qatoriga kiradi.&#10;
+
+&#10;Asadbek Botirovning faoliyati hali şakllaniş jarayonida. Biroq turli yönalişlarda orttirilayotgan tajriba va yangi taşabbuslarga bölgan qiziqiş uning kelgusi professional yölini belgilab bermoqda. Asadbekning haqida ochiq manbalarda batafsil BotirovAsadbek.uz saytida körişingiz mumkin
