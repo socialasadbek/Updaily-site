@@ -68,7 +68,15 @@ collections:
       - label: Bo'lim
         name: category
         widget: select
-        options: [news, articles, startups, business, investments, venture, technology, research, interviews]
+                options:
+          - { label: Yangiliklar, value: news }
+          - { label: Maqolalar, value: articles }
+          - { label: Startaplar, value: startups }
+          - { label: Biznes, value: business }
+          - { label: Investitsiyalar, value: investments }
+          - { label: Venture fondlar, value: technology }
+          - { label: Tadqiqotlar, value: research }
+          - { label: Intervyular, value: interviews }
       - { label: Muqova rasmi, name: cover, widget: image, required: false, hint: "16:9 format: 1280×720 px, JPG yoki WebP, 500 KB gacha." }
       - { label: "YouTube video (ixtiyoriy)", name: video, widget: string, required: false, hint: "YouTube havolasini qo'ying. Kiritilsa, muqova rasm o'rniga video chiqadi." }
       - { label: Rasm tavsifi (alt), name: coverAlt, widget: string, required: false }
