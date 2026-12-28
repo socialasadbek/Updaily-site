@@ -4,7 +4,7 @@ title: 'iPhone foydalanuvçilari diqqatiga: AirDrop orqali yaşirin hujum aniqla
 date: 2026-12-28T15:57:00Z
 updated: 2026-12-28T15:57:00Z
 author: asadbek-botirov
-category: news
+category: research
 cover: /uploads/46450.png
 video: ''
 coverAlt: ''
