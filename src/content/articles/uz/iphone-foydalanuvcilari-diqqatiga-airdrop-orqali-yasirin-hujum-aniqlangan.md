@@ -1,10 +1,10 @@
 ---
 translationKey: 'iPhone foydalanuvchilari diqqatiga: AirDrop orqali yashirin hujum aniqlangan.'
 title: 'iPhone foydalanuvçilari diqqatiga: AirDrop orqali yaşirin hujum aniqlangan'
-date: 2026-12-28T15:46:00Z
-updated: ''
+date: 2026-12-28T15:57:00Z
+updated: 2026-12-28T15:57:00Z
 author: asadbek-botirov
-category: research
+category: news
 cover: /uploads/46450.png
 video: ''
 coverAlt: ''
@@ -14,7 +14,7 @@ tags: []
 sources:
   - title: Calif.io
     url: https://calif.io/research/airdrop
-featured: false
+featured: true
 sponsored: false
 published: true
 seoTitle: ''
