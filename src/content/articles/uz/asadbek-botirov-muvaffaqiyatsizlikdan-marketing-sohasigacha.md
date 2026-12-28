@@ -1,8 +1,8 @@
 ---
 translationKey: ''
 title: 'Asadbek Botirov: Muvaffaqiyatsizlikdan Marketing sohasigacha'
-date: 2026-12-28T18:19:00Z
-updated: ''
+date: 2026-12-28T18:28:00Z
+updated: 2026-12-28T18:28:00Z
 author: ibrohimjon-moydinov
 category: research
 cover: /uploads/21180.png
