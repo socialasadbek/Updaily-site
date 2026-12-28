@@ -1,8 +1,8 @@
 ---
 translationKey: ''
 title: Özbekiston va Armaniston raqamli hamkorlikni kengaytiriş masalalarini muhokama qildi
-date: 2026-12-28T18:55:00Z
-updated: ''
+date: 2026-12-28T18:56:00Z
+updated: 2026-12-28T18:56:00Z
 author: asadbek-botirov
 category: startups
 cover: /uploads/46493.jpg
