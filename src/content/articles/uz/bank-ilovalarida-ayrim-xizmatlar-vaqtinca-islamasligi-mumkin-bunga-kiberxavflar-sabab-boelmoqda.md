@@ -1,8 +1,8 @@
 ---
 translationKey: 'Bank ilovalarida ayrim xizmatlar vaqtincha ishlamasligi mumkin: bunga kiberxavflar sabab bo‘lmoqda'
 title: 'Bank ilovalarida ayrim xizmatlar vaqtinça işlamasligi mumkin: bunga kiberxavflar sabab bölmoqda'
-date: 2026-12-30T16:19:00Z
-updated: ''
+date: 2026-12-30T16:24:00Z
+updated: 2026-12-30T16:24:00Z
 author: asadbek-botirov
 category: news
 cover: /uploads/46830.jpg
