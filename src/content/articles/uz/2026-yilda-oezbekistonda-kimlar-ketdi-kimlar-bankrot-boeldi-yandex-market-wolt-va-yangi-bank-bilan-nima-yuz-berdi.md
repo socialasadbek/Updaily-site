@@ -1,6 +1,6 @@
 ---
 translationKey: '2026-yilda O‘zbekistonda kimlar ketdi, kimlar bankrot bo‘ldi: Yandex Market, Wolt va Yangi Bank bilan nima yuz berdi?'
-title: '2026-yilda Özbekistonda kimlar ketdi, kimlar bankrot böldi: Yandex Market, Wolt va Yangi Bank bilan nima yuz berdi?'
+title: '2026-yilda Özbekistonda nimalar yuz berdi: Yandex Market, Wolt va Yangi Bank taqdiri'
 date: 2027-01-01T15:21:00Z
 updated: 2027-01-01T15:44:00Z
 author: asadbek-botirov
